@@ -1,0 +1,13 @@
+# Subagent Rollout Plan
+
+## Agent A: Analyzer Core
+
+Owns `mra/analysis/`, `mra/parsing/`, and reporting commands. Goal: make the no-browser replay analysis path easy to verify.
+
+## Agent B: Calculator Bridge
+
+Owns `mra/calculator/` and calculator tests. Goal: keep iKneeData integration optional, cached, and resilient to selector drift.
+
+## Agent C: Product/Public Surface
+
+Owns README, CLI naming, examples, and release docs. Goal: make a fresh public repo understandable without private context.

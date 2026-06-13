@@ -1,0 +1,590 @@
+# Fox Frame Data - Super Smash Bros. Melee
+# Compiled from meleeframedata.com, SmashWiki, and community resources
+# All frame counts are 1-indexed (frame 1 = first frame of move)
+
+character: FOX
+weight: 75
+fall_speed: 2.8  # Fast faller
+jumpsquat: 3  # Frames before leaving ground
+
+# Human reaction time reference:
+# - Average reaction: ~16 frames (265ms)
+# - Trained reaction: ~13-14 frames (215-230ms)
+# - Frame-perfect: Not humanly consistent
+# Options requiring <10 frames cannot be reliably reacted to
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 4
+    active_frames: "4-31"
+    total_frames: 49
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<3, 37>"
+    iasa: 42  # Interruptible As Soon As
+    damage:
+      clean: 12  # First active frames
+      late: 9    # Remaining active frames
+    properties:
+      - "Sex kick - damage decreases over time"
+      - "Excellent approach option when SHFFL'd"
+      - "Safe on shield when spaced at tip or followed with shine"
+    applications:
+      approach: "SHFFL nair -> shine is Fox's bread and butter approach. The 7f L-cancel lag allows immediate followup."
+      combo_starter: "Nair -> shine -> grab/uptilt at low percent"
+      edge_guard: "Nair covers wide area for recovering opponents"
+    frame_advantage:
+      on_shield_lcanceled: -2  # Approximate, spacing dependent
+
+  bair:
+    name: "Back Aerial"
+    startup: 4
+    active_frames: "4-19"
+    total_frames: 35
+    landing_lag: 20
+    l_cancel_lag: 10
+    auto_cancel: "24+"
+    damage:
+      clean_sweetspot: 15  # Right leg
+      clean_sourspot: 9   # Left leg
+      late: 9
+    properties:
+      - "Fox's strongest aerial kill move"
+      - "Excellent for edgeguarding"
+      - "Hitbox behind Fox covers his back"
+    applications:
+      kill_move: "Kills at ~100% from center stage, earlier near ledge"
+      edgeguard: "Wall of bairs covers Puff's aerial recovery options"
+      combo_finisher: "Upthrow -> bair works on floaties at mid percent"
+
+  dair:
+    name: "Down Aerial (Drill)"
+    startup: 5
+    active_frames: "5-6, 8-9, 11-12, 14-15, 17-18, 20-21, 23-24"
+    total_frames: 49
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<4, 31>"
+    damage:
+      per_hit: "2-3%"
+      all_hits: "~19%"
+    properties:
+      - "Multi-hit drill with set knockback"
+      - "Can be SDI'd out of"
+      - "Beats crouch cancel"
+    applications:
+      approach: "Drill -> shine is strong but can be shield grabbed. Best when crossing up or landing behind opponent."
+      combo_starter: "Drill -> shine -> uptilt/grab at 0%"
+      shield_pressure: "Drill is -6 to -8 on shield. NOT safe without shine followup."
+    frame_advantage:
+      on_shield: -7  # Average case - can be shield grabbed before shine
+    warnings:
+      - "On rising Puff, she can SDI out and rest you on landing"
+      - "Drill on shield is grabbable by frame 7 grabs (most characters)"
+
+  uair:
+    name: "Up Aerial"
+    startup: 8  # First hit
+    active_frames: "8-9 (hit 1), 11-14 (hit 2)"
+    total_frames: 38
+    landing_lag: 18
+    l_cancel_lag: 9
+    damage:
+      hit_1: 5
+      hit_2: 13
+      total: 16  # If both connect, damage scaling applies
+    properties:
+      - "Two-hit move, first hit leads into second"
+      - "Opponents can SDI first hit to escape second"
+      - "One of Fox's primary kill moves"
+    applications:
+      kill_confirm: "Upthrow -> uair kills Jigglypuff at 60-80% depending on DI and stage"
+      juggle: "Uair juggles floaties and platforms well"
+      combo_extender: "Can chain multiple uairs on floaties"
+    percent_ranges:
+      vs_jigglypuff:
+        upthrow_uair_kill: "60-80%"
+        guaranteed_no_di: "65-75%"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 5
+    active_frames: "Multiple short windows"
+    total_frames: 59
+    landing_lag: 22
+    l_cancel_lag: 11
+    damage:
+      total: "~23%"
+    properties:
+      - "Multi-hit drill-like move"
+      - "Fox's worst aerial by community consensus"
+      - "Long total animation limits utility"
+    applications:
+      situational: "Rarely used except for specific combo extensions"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 2
+    active_frames: "2-4"
+    total_frames: 16
+    damage: 4
+    properties:
+      - "Fast jab, can lead to rapid jab or gentleman"
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 5
+    active_frames: "5-11"
+    total_frames: 24
+    iasa: 23
+    damage:
+      grounded: 12  # Foot hitting grounded opponent
+      aerial: 9     # Leg or foot hitting aerial opponent
+    properties:
+      - "Hits behind and above Fox"
+      - "Key combo tool"
+      - "Chains into itself at low percent"
+    applications:
+      combo_tool: "Uptilt -> uptilt -> uair is bread and butter on floaties"
+      anti_air: "Covers Fox's head, catches aerial approaches"
+      chain: "At 0%, can chain 2-4 uptilts before launching"
+    frame_advantage:
+      vs_crouch: "UNSAFE - Puff can crouch under hitbox and rest"
+    warnings:
+      - "Never uptilt on Puff's shield - she can crouch out and rest"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 7
+    active_frames: "7-9"
+    total_frames: 28
+    damage: 10
+    properties:
+      - "Low sweep, hits crouching opponents"
+      - "Pops opponent up for combo followup"
+    applications:
+      combo_starter: "Dtilt -> uair at mid percent"
+      low_poke: "Hits under some standing hurtboxes"
+
+  dash_attack:
+    name: "Dash Attack"
+    startup: 6
+    active_frames: "6-10 (clean), 11-17 (late)"
+    total_frames: 38
+    damage:
+      clean: 12
+      late: 8
+    properties:
+      - "Sends opponent on low trajectory"
+      - "Useful for tech chasing"
+    applications:
+      tech_chase: "At 50%+, upthrow forces knockdown, dash attack covers missed tech"
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 7
+    active_frames: "7-9 (clean), 10-17 (late)"
+    total_frames: 42
+    damage:
+      clean: 18  # NTSC
+      late: 13
+    properties:
+      - "Second strongest upsmash in the game"
+      - "Full invincibility frames 1-6 on legs"
+      - "Excellent kill move"
+    applications:
+      kill_move: "Kills Puff at ~80% from ground"
+      punish: "OoS upsmash is 8 frames - punishes unsafe aerials"
+      combo_finisher: "Uptilt -> upsmash at kill percent"
+    oos_frames: 8  # Jumpsquat (3) + startup (7) - 2 for jump cancel = 8
+
+  downsmash:
+    name: "Down Smash"
+    startup: 6
+    active_frames: "6-8 (front), 18-21 (back)"
+    total_frames: 46
+    damage:
+      front_feet: 15
+      back_feet: 12
+    properties:
+      - "Semi-spike angle (Sakurai angle)"
+      - "Sets up edgeguards"
+    applications:
+      ledge_coverage: "Covers ledge getup options"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 12
+    active_frames: "12-17 (clean), 18-22 (late)"
+    total_frames: 40
+    damage:
+      clean: 15
+      late: 12
+    properties:
+      - "Respectable kill power"
+      - "Can be angled up or down"
+    applications:
+      hard_read: "Punishes predictable getup or landing"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  shine:
+    name: "Reflector (Shine)"
+    startup: 1  # Active frame 1!
+    active_frames: "1-3"
+    total_frames: 39  # If held/reflecting
+    jump_cancel: 4  # Can jump cancel starting frame 4
+    damage: 5
+    knockback: "Set (fixed)"
+    angle: 0  # Semi-spike
+    properties:
+      - "Frame 1 active hitbox"
+      - "Frame 1 intangibility"
+      - "Jump-cancelable frame 4"
+      - "Fixed knockback - combos at any percent"
+    applications:
+      combo_tool: "Shine -> waveshine -> uptilt/grab (see execution below)"
+      shield_pressure: "Shine resets pressure, allows mixups"
+      edgeguard: "Shine spike - sends at 0° angle (semi-spike)"
+      oos: "Fastest OoS option at 4 frames (jumpsquat+1)"
+    # IMPORTANT: Fox shine is a SPIKE (0° angle), NOT a meteor smash
+    # Spikes CANNOT be meteor canceled - opponent cannot jump/up-B to escape
+    # This is why shine spike is so deadly for edgeguarding
+    spike_vs_meteor: "SPIKE - cannot be meteor canceled (unlike Falcon dair which is a meteor)"
+    frame_data:
+      oos: 4  # Jumpsquat (3) + shine (1) = 4 frames to active hitbox
+
+    # CRITICAL EXECUTION DETAILS - Many players misunderstand this
+    waveshine_execution:
+      description: "How to act out of shine - you CANNOT cancel shine directly into ground moves"
+      why_needed: "Shine locks you in place until you jump-cancel. Wavedash returns you to ground state."
+      inputs:
+        step_1: "Shine (down-B) connects"
+        step_2: "Wait until frame 4 (shine becomes jump-cancelable)"
+        step_3: "Press Jump (X or Y recommended)"
+        step_4: "IMMEDIATELY press L/R + diagonal down on control stick"
+        step_5: "You slide forward on the ground - NOW you can uptilt/grab/etc"
+      timing_notes:
+        - "Fox jumpsquat is 3 frames, so you're airborne frame 4"
+        - "Air dodge input should be frame 4 for frame-perfect wavedash"
+        - "Frame-perfect wavedash = you never visibly leave ground"
+      common_mistakes:
+        - "Trying to uptilt directly after shine (impossible)"
+        - "Waiting too long to airdodge (short wavedash or full jump)"
+        - "Not angling airdodge down enough (goes airborne instead of sliding)"
+
+    warnings:
+      - "Whiffed shine is punishable if opponent predicts"
+      - "Shine -> uptilt is NOT a direct cancel - waveshine required"
+
+  blaster:
+    name: "Blaster"
+    startup_ground: 12
+    startup_aerial: 10
+    damage: 3
+    properties:
+      - "No hitstun on opponent"
+      - "Can fire repeatedly"
+    applications:
+      camping: "Build damage safely from distance"
+      neutral: "2-3 lasers then dash dance to bait"
+    frame_data:
+      repeat_window_ground: "4-16"
+      repeat_window_aerial: "4-14"
+
+  firefox:
+    name: "Fire Fox (Up-B)"
+    charge_frames: 42  # Direction set at frame 42
+    active_frames: "43-72"
+    total_frames: 125
+    damage:
+      charge_hits: "2% x7"
+      dash_hit: 14
+    properties:
+      - "Long startup, very punishable"
+      - "Direction can be influenced by opponent"
+    applications:
+      recovery: "Mix up angles - don't always go to ledge directly"
+    warnings:
+      - "Don't recover high vs Puff - bair wall is too strong"
+
+  fox_illusion:
+    name: "Fox Illusion (Side-B)"
+    startup: 21  # Movement begins
+    active_frames: "21-31"
+    total_frames: 80
+    shortens:
+      shortest: "20-21"
+      middle: "22"
+      longest: "23"
+    ledge_grab: 29
+    damage: 7
+    properties:
+      - "Can be shortened"
+      - "Meteor smash in startup"
+    applications:
+      recovery_mixup: "Use shortens to vary ledge grab timing"
+    warnings:
+      - "Predictable side-B is death - Puff covers it easily"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-13"
+    total_frames: 41
+  jc_grab:  # Jump-canceled grab
+    startup: 7
+    total_frames: 31
+    notes: "Same as standing grab but from run state"
+
+throws:
+  upthrow:
+    name: "Up Throw"
+    damage: 7  # 2 throw + 5 laser hits
+    properties:
+      - "Best throw for combos"
+      - "Can chain grab fast fallers"
+    applications:
+      combo_starter: "Upthrow -> uair is the kill confirm vs floaties"
+      chain_grab: "Upthrow -> regrab works on spacies until mid percent"
+    percent_ranges:
+      vs_jigglypuff:
+        uair_followup: "0-80%"
+        kill_confirm: "60-80%"
+      vs_fox:
+        chain_grab: "0-~25%"
+        uair_followup: "25-100%"
+
+  downthrow:
+    damage: 5
+    properties:
+      - "Meteor effect"
+    applications:
+      tech_chase: "Forces tech situation at higher percent"
+
+  fthrow:
+    damage: 7
+    applications:
+      stage_position: "Send opponent offstage for edgeguard"
+
+  bthrow:
+    damage: 7
+    applications:
+      stage_position: "Send opponent offstage for edgeguard"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  # Ordered fastest to slowest
+  shine_oos:
+    frames: 4  # Jumpsquat (3) + shine (1)
+    notes: "Fastest OoS in the game. Beats all shield pressure except frame-perfect multishines."
+    reactable: false  # Too fast to react to
+    use_when: "Opponent does unsafe aerial on your shield"
+
+  nair_oos:
+    frames: 7  # Jumpsquat (3) + startup (4)
+    notes: "Good range, combo starter"
+    reactable: false
+
+  bair_oos:
+    frames: 7
+    notes: "Requires turning around, usually done as RAR"
+
+  grab_oos:
+    frames: 7
+    notes: "Standard punish for unsafe pressure"
+    reactable: false
+    use_when: "Opponent's move is -8 or worse on shield"
+
+  upsmash_oos:
+    frames: 8
+    notes: "Kill option, invincible legs"
+    use_when: "Need to kill, opponent above or in front"
+
+  wavedash_oos:
+    frames: 10  # Jumpsquat (3) + airdodge startup
+    notes: "Repositioning option"
+    use_when: "Need to escape or create space"
+
+# =============================================================================
+# DEFENSIVE OPTIONS
+# =============================================================================
+defensive:
+  spotdodge:
+    intangible: "2-15"
+    total: 23
+
+  roll:
+    intangible: "4-19"
+    total: 31
+
+  tech:
+    tech_window: 20  # Frames before landing to input tech
+    intangible: "1-20"
+    tech_in_place_total: 26
+    tech_roll_total: 40
+
+  ledge_options:
+    regular_getup:
+      intangible: "1-24"
+      total: 34
+    ledge_attack:
+      intangible: "1-42"
+      active: "43-44"
+      total: 58
+    ledge_roll:
+      intangible: "1-31"
+      total: 48
+
+# =============================================================================
+# HUMAN REACTION CONTEXT
+# =============================================================================
+reaction_context:
+  # Average human reaction: 16 frames (265ms)
+  # Good reaction: 14 frames (230ms)
+  # Excellent reaction: 12 frames (200ms)
+
+  reactable_situations:
+    tech_chase:
+      window: "~18 frames from impact to tech/no-tech distinction"
+      verdict: "REACTABLE for trained players"
+      note: "Tech roll direction is harder - may need read"
+
+    di_on_hit:
+      window: "Hitlag duration (varies by move)"
+      verdict: "REACTABLE for most moves with practice"
+
+    edgeguard_coverage:
+      window: "Depends on recovery - Puff has 5 jumps + pound"
+      verdict: "REACTABLE but requires anticipation of general option"
+
+  read_required:
+    shield_pressure_response:
+      window: "2-8 frames depending on move"
+      verdict: "READ - too fast to react"
+      note: "Learn opponent patterns, make educated guesses"
+
+    combo_di:
+      window: "Varies, often <10 frames"
+      verdict: "READ/ANTICIPATE - practice autopilot good DI"
+
+    crouch_rest:
+      window: "Frame 1 rest beats most options"
+      verdict: "READ - you cannot react to Puff crouching"
+      note: "Don't do risky options when Puff could crouch"
+
+  buffer_recommended:
+    l_cancel:
+      window: "7 frames before landing"
+      verdict: "BUFFER - should be automatic"
+
+    tech:
+      window: "20 frames before impact"
+      verdict: "BUFFER - input early, not on reaction"
+
+    sdi:
+      window: "During hitlag only"
+      verdict: "MASH - start SDI immediately on hit"
+
+# =============================================================================
+# VS JIGGLYPUFF SPECIFIC
+# =============================================================================
+vs_jigglypuff:
+  key_percents:
+    upthrow_uair_kill: "65-80%"
+    upsmash_kill: "~80%"
+    bair_kill: "100%+"
+    rest_kills_fox: "~25%+"  # Fox dies very early to rest
+
+  danger_zones:
+    grab_danger: "60%+ - upthrow rest is guaranteed"
+    crouch_danger: "Any % - landing near crouching Puff = rest"
+
+  # COMBO ROUTES - Puff is a FLOATY, different from spacies
+  combos:
+    important_note: "Puff floats away after shine - uptilt chains DO NOT WORK"
+
+    at_0_percent:
+      from_grab:
+        route: "Upthrow -> Uair"
+        damage: "~20%"
+        notes: "Only 1-2 uairs connect, she drifts away quickly"
+
+      from_drill_shine:
+        # CORRECTED - This was previously misleading
+        options:
+          - route: "Drill -> Shine -> Grab"
+            when: "If she's still close after shine"
+            followup: "Upthrow -> uair"
+
+          - route: "Drill -> Shine -> Nair"
+            when: "If she's floating away"
+            notes: "Nair has long active frames to catch her drift"
+
+          - route: "Shine -> Bair"
+            when: "Near ledge"
+            notes: "Send her offstage for edgeguard"
+
+        DO_NOT_DO:
+          - "Shine -> Uptilt (she floats above it)"
+          - "Waveshine -> Uptilt chains (floaties escape immediately)"
+          - "Rising drill (she SDIs out and rests your landing)"
+
+    at_kill_percent:
+      from_grab:
+        route: "Upthrow -> Full Jump -> Uair (hit with 2nd hit)"
+        percent_range: "60-80%"
+        execution:
+          - "Land grab"
+          - "Upthrow"
+          - "IMMEDIATELY full jump after throw"
+          - "Drift toward her DI"
+          - "Uair - 2nd hit kills"
+        di_counterplay: "She can DI behind you or SDI the first uair hit"
+
+  safe_options:
+    shield_pressure:
+      - "Drill -> shine -> wavedash back"
+      - "Nair -> shine -> waveland away"
+      - "Shine -> grab (if they stay in shield)"
+    unsafe_options:
+      - "Any aerial without shine followup"
+      - "Uptilt on shield (she crouches under and rests)"
+      - "Drill on rising Puff (SDI out -> rest)"
+      - "Empty landing near crouching Puff"
+
+  edgeguard:
+    vs_high_recovery:
+      option: "Bair wall"
+      timing: "React to jump usage, wall out with bairs"
+      frame_window: "Reactable - Puff's jumps have visible startup"
+    vs_low_recovery:
+      option: "Shine spike"
+      timing: "Drop from ledge, shine, up-B back"
+      frame_window: "Read-based - commit early"
+    vs_pound:
+      option: "Wait and punish endlag"
+      timing: "Pound has significant endlag"

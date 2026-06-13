@@ -1,0 +1,382 @@
+# Falco Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Smashboards
+
+character: FALCO
+weight: 80
+fall_speed: 3.1  # Fast faller
+jumpsquat: 5
+short_hop_frames: 32
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 4
+    active_frames: "4-26"
+    total_frames: 44
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<3, 35>"
+    damage:
+      clean: 12
+      late: 9
+    properties:
+      - "Sex kick with lingering hitbox"
+      - "Good combo tool"
+    applications:
+      combo_extender: "Nair -> shine at low percent"
+      approach: "SHFFL nair is safe approach option"
+
+  bair:
+    name: "Back Aerial"
+    startup: 4
+    active_frames: "4-9"
+    total_frames: 29
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<3, 22>"
+    damage:
+      clean: 15
+      late: 9
+    properties:
+      - "Strong kill move"
+      - "Fast startup"
+    applications:
+      kill_move: "Primary kill move, kills at ~100%"
+      edgeguard: "Strong edgeguard option"
+
+  dair:
+    name: "Down Aerial"
+    startup: 6
+    active_frames: "6-8"
+    total_frames: 49
+    landing_lag: 24
+    l_cancel_lag: 12
+    auto_cancel: "<4, 37>"
+    damage: 13
+    properties:
+      - "SPIKE - sends opponent straight down at ~270° angle"
+      - "Core of pillar combos"
+      - "One of best spikes in game"
+    # IMPORTANT: Falco dair is a TRUE SPIKE, not a meteor smash
+    # Spikes CANNOT be meteor canceled - opponent cannot jump/up-B to escape
+    # This makes it more deadly than meteor smashes like Falcon's dair
+    spike_vs_meteor: "TRUE SPIKE - cannot be meteor canceled"
+    applications:
+      pillar_combo: "Dair -> shine -> dair -> shine loops"
+      approach: "SHFFL dair is primary approach"
+      edgeguard: "Strong spike offstage"
+    pillar_combo:
+      description: "Vertical combo loop using dair and shine"
+      execution: "Dair -> shine -> jump -> dair -> shine -> repeat"
+      damage: "50%+ on fastfallers"
+
+  uair:
+    name: "Up Aerial"
+    startup: 5
+    active_frames: "5-9, 14-16"
+    total_frames: 38
+    landing_lag: 15
+    l_cancel_lag: 7
+    damage:
+      hit_1: 6
+      hit_2: 10
+    properties:
+      - "Two hits"
+      - "Good juggle tool"
+    applications:
+      juggle: "Catches opponents above"
+      combo_finisher: "Can kill off top"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 5
+    active_frames: "5-20"
+    total_frames: 40
+    landing_lag: 22
+    l_cancel_lag: 11
+    damage:
+      clean: 11
+      late: 6
+    properties:
+      - "Multi-hit"
+    applications:
+      combo_extender: "Links into other aerials"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 2
+    active_frames: "2-5"
+    total_frames: 20
+    damage: 4
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 5
+    active_frames: "5-10"
+    total_frames: 28
+    damage: 9
+    properties:
+      - "Good anti-air"
+      - "Combo starter"
+    applications:
+      combo_starter: "Uptilt -> dair/uair"
+      anti_air: "Catches landings"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 7
+    active_frames: "7-10"
+    total_frames: 30
+    damage: 11
+    properties:
+      - "Pops opponent up"
+    applications:
+      combo_starter: "Dtilt -> shine/dair"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 6
+    active_frames: "6-9"
+    total_frames: 32
+    damage: 9
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 7
+    active_frames: "7-10"
+    total_frames: 40
+    damage: 17
+    properties:
+      - "Strong vertical kill move"
+      - "Invincible legs during startup"
+    applications:
+      kill_move: "Kills at ~100%"
+      punish: "OoS upsmash punishes unsafe moves"
+    oos_frames: 8  # Jumpsquat (5) + startup (7) - 4 = 8
+
+  downsmash:
+    name: "Down Smash"
+    startup: 6
+    active_frames: "6-7 (front), 19-20 (back)"
+    total_frames: 49
+    damage: 16
+    properties:
+      - "Semi-spike"
+    applications:
+      edgeguard: "Covers ledge options"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 14
+    active_frames: "14-17"
+    total_frames: 48
+    damage: 17
+    properties:
+      - "Strong horizontal kill move"
+    applications:
+      hard_read: "Punish predictable options"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  shine:
+    name: "Reflector (Shine)"
+    startup: 1
+    active_frames: "1-3"
+    total_frames: 36
+    jump_cancel: 4  # Can JC starting frame 4
+    damage: 8  # Higher than Fox's shine
+    knockback: "Strong vertical pop-up"
+    properties:
+      - "Frame 1 active"
+      - "Intangible frame 1"
+      - "Vertical knockback (unlike Fox's semi-spike)"
+      - "Jump cancelable frame 4"
+      - "Core of pillar combos"
+    applications:
+      combo_tool: "Shine pops up -> dair -> shine loop"
+      shield_pressure: "Shine resets pressure"
+      oos: "Frame 6 OoS option"
+    frame_data:
+      hitlag: 5
+      shieldstun: 5
+      oos: 6  # Jumpsquat (5) + shine (1) = 6
+
+  laser:
+    name: "Blaster"
+    startup_ground: 13
+    startup_aerial: 13
+    damage: 3
+    hitstun: 7  # Falco's laser causes hitstun unlike Fox
+    properties:
+      - "Causes hitstun (Fox laser doesn't)"
+      - "Can be short hop double laser"
+      - "Primary neutral tool"
+    applications:
+      camping: "Laser forces approaches"
+      combo_setup: "Laser -> approach"
+      neutral: "Short hop laser controls space"
+    frame_data:
+      total_ground: 42
+      repeat_interval: 16
+      shot_lasts: 99
+
+  fire_bird:
+    name: "Fire Bird (Up-B)"
+    charge_frames: 42
+    active_frames: "43-72"
+    total_frames: 105
+    properties:
+      - "Shorter range than Fox's Firefox"
+      - "Punishable recovery"
+    applications:
+      recovery: "Only vertical recovery option"
+    warnings:
+      - "Very short horizontal distance"
+      - "Easy to edgeguard"
+
+  falco_phantasm:
+    name: "Falco Phantasm (Side-B)"
+    startup: 18
+    active_frames: "18-37"
+    total_frames: 80
+    damage: 7
+    properties:
+      - "Can be shortened"
+      - "SPIKE at start of move"
+    applications:
+      recovery_mixup: "Horizontal recovery option"
+      spike: "Frame 18 spike hitbox"
+    warnings:
+      - "Extremely predictable"
+      - "Easy to cover with any aerial"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-13"
+    total_frames: 41
+
+throws:
+  upthrow:
+    damage: 8
+    properties:
+      - "Can chain grab spacies"
+    applications:
+      chain_grab: "Upthrow -> regrab at low percent"
+
+  downthrow:
+    damage: 8
+    applications:
+      tech_chase: "Forces tech situation"
+      combo_starter: "Dthrow -> tech chase"
+
+  fthrow:
+    damage: 7
+    applications:
+      stage_position: "Send offstage for edgeguard"
+
+  bthrow:
+    damage: 8
+    applications:
+      stage_position: "Set up edgeguard"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  shine_oos:
+    frames: 6  # Jumpsquat (5) + shine (1)
+    notes: "Second fastest OoS option (behind Fox)"
+    use_when: "Punish unsafe pressure"
+
+  nair_oos:
+    frames: 9
+    notes: "Good range"
+
+  grab_oos:
+    frames: 7
+    notes: "Standard punish"
+
+  upsmash_oos:
+    frames: 8
+    notes: "Strong kill option"
+
+# =============================================================================
+# PILLAR COMBOS DETAILED
+# =============================================================================
+pillar_combos:
+  description: "Falco's signature combo involving dair and shine loops"
+
+  basic_pillar:
+    inputs: "Dair -> Shine -> Jump -> Dair -> Shine"
+    damage: "~30-40%"
+    notes: "Works on all characters, easier on fastfallers"
+
+  extended_pillar:
+    inputs: "Multiple dair -> shine loops until opponent escapes"
+    damage: "50%+ on fastfallers"
+    di_response:
+      di_away: "Chase with dash -> shine or uptilt"
+      di_in: "Pillar continues normally"
+
+  pillar_enders:
+    options:
+      - "Bair (kill at high percent)"
+      - "Uair (vertical kill)"
+      - "Fsmash (hard read)"
+
+  frame_advantage:
+    on_shield: "Dair is shield grabbable between dair and shine if not frame perfect"
+    frame_perfect: "Frame perfect dair after shine is not grabbable"
+
+# =============================================================================
+# VS COMMON MATCHUPS
+# =============================================================================
+vs_fox:
+  key_percents:
+    pillar_kills: "~60-70% with bair finisher"
+    upsmash_kills: "~100%"
+
+  advantages:
+    - "Lasers beat Fox's approaches"
+    - "Dair spike is devastating offstage"
+    - "Pillar combos deal massive damage"
+
+  disadvantages:
+    - "Worse recovery than Fox"
+    - "Fox's shine beats Falco's in many situations"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "One of the worst recoveries in top tier"
+  options:
+    fire_bird: "Short distance up-B"
+    phantasm: "Horizontal option, very punishable"
+    double_jump: "Short DJ, limited options"
+
+  warnings:
+    - "Very easy to edgeguard"
+    - "Side-B is covered by almost any aerial"
+    - "Must mix up angles constantly"

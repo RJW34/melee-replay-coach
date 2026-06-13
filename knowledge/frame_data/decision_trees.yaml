@@ -1,0 +1,611 @@
+# Decision Trees for Melee Situations
+# All options categorized by human execution feasibility
+#
+# REACTION CATEGORIES:
+# - buffer: Should be done automatically/habitually (L-cancel, tech)
+# - reactable: Can be done on reaction with practice (16+ frame window)
+# - anticipate: Needs prediction, but reaction helps (10-15 frame window)
+# - commit: Must be pre-decided, cannot react (<10 frame window)
+
+# =============================================================================
+# KEY TERMINOLOGY
+# =============================================================================
+terminology:
+  spike_vs_meteor:
+    description: "Critical distinction for edgeguarding"
+    spike:
+      definition: "Sends opponent downward at angle that CANNOT be meteor canceled"
+      escape: "Opponent cannot escape with jump or up-B"
+      examples:
+        - "Fox/Falco shine (0° semi-spike angle)"
+        - "Falco dair"
+        - "Marth dair (frames 6-7 only)"
+        - "Ganondorf dair"
+    meteor_smash:
+      definition: "Sends opponent downward but CAN be meteor canceled"
+      escape: "Opponent can jump or up-B after 8 frames of hitlag to cancel knockback"
+      examples:
+        - "Captain Falcon dair (stomp)"
+        - "Fox dair (last hit)"
+        - "Mario fair"
+      counterplay: "Good players will meteor cancel, so meteors aren't guaranteed kills"
+
+  teching:
+    definition: "Press L/R within 20 frames before hitting ground/wall to recover instantly"
+    window: "20 frames before impact"
+    options:
+      tech_in_place: "Neutral tech, stand up immediately"
+      tech_roll: "Tech + direction to roll left/right"
+      missed_tech: "If you miss, you're vulnerable on ground"
+    lockout: "If you input L/R too early and miss, you're locked out for 40 frames"
+
+  meteor_cancel:
+    definition: "Press jump or up-B after 8 frames of hitlag to cancel meteor knockback"
+    timing: "8 frames after hitlag ends"
+    requirement: "Must have jump or up-B available"
+    does_not_work_on: "Spikes (0° or near-0° angles)"
+
+  l_cancel:
+    definition: "Press L/R/Z within 7 frames before landing during aerial to halve landing lag"
+    window: "7 frames before landing"
+    effect: "Reduces landing lag by 50%"
+    should_be: "Automatic - practice until muscle memory"
+
+  wavedash:
+    definition: "Jump then immediately airdodge diagonally into ground to slide"
+    execution:
+      step_1: "Press jump (X/Y)"
+      step_2: "On first airborne frame, press L/R + diagonal down"
+      step_3: "Character slides along ground"
+    timing_by_character:
+      fox: "Frame 4 (3f jumpsquat + 1f airborne)"
+      falco: "Frame 6 (5f jumpsquat + 1f airborne)"
+      marth: "Frame 5 (4f jumpsquat + 1f airborne)"
+    frame_perfect: "You never visibly leave ground if timed perfectly"
+
+  waveshine:
+    definition: "Wavedash out of Fox/Falco's shine to act immediately"
+    characters: "Fox and Falco only"
+    execution:
+      step_1: "Shine (down-B) - active frame 1"
+      step_2: "Wait until frame 4 (jump-cancelable)"
+      step_3: "Press jump (X/Y)"
+      step_4: "Immediately press L/R + diagonal down (airdodge)"
+      step_5: "You slide forward - now you can act (uptilt, grab, etc)"
+    critical_note: "You CANNOT cancel shine directly into ground moves"
+
+  shffl:
+    definition: "Short Hop Fast Fall L-cancel - fundamental aerial approach"
+    components:
+      short_hop: "Tap jump briefly to do low jump"
+      fast_fall: "Press down after jump apex to fall faster"
+      l_cancel: "Press L/R/Z before landing to halve lag"
+    execution: "Jump (tap) -> Aerial -> Fast fall (down) -> L-cancel (L/R/Z)"
+    why_important: "Allows fast, safe aerials that can be acted out of quickly"
+
+  dash_dance:
+    definition: "Rapidly alternate dash directions to bait and create spacing"
+    execution: "Tap left-right-left-right rapidly"
+    use: "Bait opponent commitment, then punish whiff"
+
+  crouch_cancel:
+    definition: "Holding down reduces knockback on weaker hits"
+    threshold: "Works on moves under ~80 knockback"
+    counterplay: "Some moves beat CC (drills, throws)"
+    puff_crouch: "Puff's crouch is very low - she ducks under many moves"
+
+  powershield:
+    definition: "Frame-perfect shield input reflects projectiles and reduces shieldstun"
+    window: "2-4 frames at shield start"
+    effect: "Projectiles reflected, physical moves have less shieldstun"
+    difficulty: "Very hard - frame-perfect input required"
+
+# =============================================================================
+# L-CANCEL SITUATIONS
+# =============================================================================
+l_cancel:
+  description: "Input L, R, or Z within 7 frames of landing during an aerial"
+  category: "buffer"
+  window_frames: 7
+
+  execution_tips:
+    - "Input early rather than late - the window is forgiving"
+    - "Hitlag extends the window - hitting an opponent gives more time"
+    - "Practice until automatic - don't think about it mid-game"
+
+  common_mistakes:
+    missed_lcancel:
+      cause: "Mental stack overflow - too much to think about"
+      fix: "Isolate L-cancel practice until muscle memory"
+
+    late_lcancel:
+      cause: "Waiting to see if aerial connects"
+      fix: "Always L-cancel, regardless of hit/miss"
+
+    inconsistent_by_aerial:
+      cause: "Different aerials have different timings"
+      fix: "Practice each aerial individually"
+
+  training_drills:
+    basic:
+      - "SHFFL each aerial 20 times in training mode"
+      - "Focus on one aerial per session"
+
+    intermediate:
+      - "Alternate aerials: nair, bair, nair, bair..."
+      - "Add movement: short hop forward, aerial, L-cancel"
+
+    advanced:
+      - "Full hop aerials (longer fall = harder timing)"
+      - "Hit shield/opponent to practice hitlag adjustment"
+
+# =============================================================================
+# SHIELD PRESSURE DECISIONS
+# =============================================================================
+shield_pressure:
+  category: "commit"  # You decide your pressure before seeing their response
+
+  fox_on_shield:
+    safe_sequences:
+      drill_shine_wavedash:
+        inputs: "Drill -> Shine -> Wavedash back"
+        frame_data:
+          drill_on_shield: "-7"
+          shine_resets: "0"
+          wavedash_creates_space: true
+        why_safe: "Even if drill is shield grabbed, shine comes out before grab connects (6 frame shine < 7 frame grab). Wavedash back avoids their OoS response."
+        risk: "Low - opponent has no punish window"
+        followup_options:
+          - "Dash dance, look for opening"
+          - "Laser from safety"
+          - "Re-approach if they're scared"
+
+      nair_shine_waveland:
+        inputs: "Nair -> Shine -> Waveland away"
+        frame_data:
+          nair_on_shield: "-2 (spaced)"
+          shine_beats_grab: true
+        why_safe: "Spaced nair is only -2, shine comes out before any punish. Waveland repositions."
+        risk: "Low"
+
+      shine_grab:
+        inputs: "Shine -> Grab"
+        why_safe: "If they stay in shield, you grab them"
+        countered_by: "Roll, spotdodge, OoS attack"
+        when_to_use: "When opponent is conditioned to hold shield"
+
+    unsafe_sequences:
+      aerial_no_shine:
+        inputs: "Drill/Nair on shield, no followup"
+        frame_data:
+          drill_on_shield: "-7"
+          their_grab: "7 frames"
+        why_unsafe: "They can shield grab before you can act"
+        vs_jigglypuff: "Especially bad - she has fast grab and can rest off grab"
+
+      uptilt_on_shield:
+        inputs: "Uptilt hitting Puff's shield"
+        why_unsafe: "Puff can crouch out of shield and rest. Her crouch lowers hurtbox under uptilt."
+        alternative: "Never uptilt shielding Puff"
+
+      drill_on_rising_puff:
+        inputs: "Drill on Puff who's rising with an aerial"
+        why_unsafe: "She can SDI the drill hits, escape, and rest you on your landing"
+        alternative: "Wait for her to commit, punish landing"
+
+# =============================================================================
+# COMBO SITUATIONS (FOX)
+# =============================================================================
+combo_trees:
+  # IMPORTANT: Fox combos differ DRAMATICALLY by opponent weight class
+  # Fast-fallers (Fox, Falco, Falcon): Stay low after shine, uptilt chains work
+  # Floaties (Puff, Peach, Samus): Float away after shine, need different routes
+
+  fox_at_0_percent_vs_fastfallers:
+    description: "Use these combos ONLY against Fox, Falco, Falcon, and other fast-fallers"
+    opener: "Grab or Drill -> Shine"
+    category: "commit"
+
+    from_grab:
+      optimal_path: "Upthrow -> Uptilt -> Uptilt -> Uair"
+      damage: "~45-50%"
+      why_it_works: "Fast-fallers fall back into uptilt range after each hit"
+      di_mixups:
+        no_di: "Upthrow -> immediate uptilt chains"
+        di_behind: "Turnaround uptilt or regrab"
+        di_away: "Dash -> uptilt or dash -> regrab"
+      tips:
+        - "Expect 2-3 uptilts before they're too high"
+        - "Mix up number of uptilts to be unpredictable"
+        - "End with uair when they're above platform height"
+
+    from_drill_shine:
+      optimal_path: "Drill -> Shine -> [Waveshine] -> Uptilt chains"
+      damage: "40-60%"
+      execution_detailed:
+        step_1: "Drill (down-air) connects"
+        step_2: "Shine (down-B) - frame 1 active, fixed knockback"
+        step_3: "Wait until frame 4 of shine (becomes jump-cancelable)"
+        step_4: "Press Jump (X or Y)"
+        step_5: "IMMEDIATELY press L/R + diagonal down on stick (airdodge)"
+        step_6: "You slide forward on ground - this is 'wavedash out of shine'"
+        step_7: "NOW press up-A for uptilt (you're grounded again)"
+      critical_note: |
+        You CANNOT go directly from shine to uptilt!
+        Shine locks you in place until you jump-cancel.
+        The wavedash (jump -> airdodge) returns you to ground state.
+      timing: "Practice in training mode at half speed first"
+      tips:
+        - "Turnaround uptilt covers their DI behind you"
+        - "If they DI in front, regular uptilt works"
+
+  fox_at_0_percent_vs_floaties:
+    description: "Use these combos against Puff, Peach, Samus, Luigi, Zelda"
+    opener: "Grab (preferred) or Drill -> Shine"
+    category: "commit"
+    why_different: "Floaties don't fall back into uptilt range - they float away"
+
+    from_grab:
+      optimal_path: "Upthrow -> Uair"
+      damage: "~20-25%"
+      notes:
+        - "Only 1-2 uairs at 0%, floaties drift out"
+        - "Better to get damage and reset neutral"
+        - "Save grab for kill percent (60%+) when upthrow-uair kills"
+      di_mixups:
+        no_di: "Upthrow -> uair connects easily"
+        di_behind: "Turn around in air, uair may still connect"
+        di_away: "Chase with drift, may not connect - reset neutral"
+
+    from_drill_shine:
+      # This is where the misleading advice was - correcting it
+      optimal_paths:
+        close_range: "Drill -> Shine -> Grab (if they're still close)"
+        mid_range: "Drill -> Shine -> Nair (if they're floating)"
+        near_ledge: "Shine -> Bair (send offstage for edgeguard)"
+      damage: "15-25% + potential edgeguard"
+      DO_NOT_DO:
+        - "Uptilt chains - they float above hitbox immediately"
+        - "Waveshine uptilt - wastes time, they escape"
+      why_grab_is_better: "Goal is to get grab for upthrow-uair, or send offstage"
+      vs_puff_warning:
+        danger: "Rising drill on Puff is DANGEROUS"
+        why: "She can SDI out of drill and rest you on your landing"
+        alternative: "Use grounded shine or grab as starter instead"
+
+  fox_at_mid_percent:
+    range: "40-70%"
+
+    from_grab:
+      options:
+        upthrow_uair:
+          inputs: "Upthrow -> Immediate double jump -> Uair"
+          timing: "Double jump immediately after throw animation"
+          di_response:
+            no_di: "Uair connects, may kill depending on %"
+            di_behind: "Turn around in air, uair"
+            di_away: "May need to drift further"
+
+        upthrow_bair:
+          inputs: "Upthrow -> Read their DI -> Bair"
+          when_to_use: "DI mixup when they expect uair"
+          why_it_works: "If they SDI uair away, bair covers that angle"
+
+    from_shine:
+      options:
+        - "Waveshine -> Grab (if they're not in tumble)"
+        - "Shine -> Bair (if near edge)"
+        - "Waveshine -> Upsmash (at kill percent)"
+
+  fox_kill_confirms:
+    upthrow_uair:
+      target: "Floaties (Puff, Peach, etc.)"
+      percent_range: "60-80%"
+      execution:
+        - "Land grab"
+        - "Upthrow (mash A during throw for max damage)"
+        - "Immediate double jump"
+        - "Uair, hitting with second hit"
+      di_response:
+        strong_di_behind: "Turn around uair or give up"
+        sdi_first_hit: "May escape - this is their counterplay"
+      notes:
+        - "On Yoshi's Story, kills ~10% earlier due to low ceiling"
+        - "Battlefield platforms can interfere"
+
+    upsmash:
+      target: "Universal"
+      percent_range: "~80-100% for floaties, higher for fast fallers"
+      setups:
+        - "Waveshine upsmash"
+        - "Platform tech chase upsmash"
+        - "Hard read on landing"
+      notes:
+        - "Invincible legs beat many attacks"
+        - "JC upsmash from run is faster"
+
+# =============================================================================
+# TECH CHASE SITUATIONS
+# =============================================================================
+tech_chase:
+  category: "reactable"  # With practice, you can react to tech options
+  reaction_window: "~18 frames"
+
+  coverage_options:
+    tech_in_place:
+      covered_by: "Dash -> Grab or Dash Attack"
+      timing: "Wait for them to stand, then commit"
+
+    tech_roll_away:
+      covered_by: "Dash in direction, grab/attack"
+      timing: "React to roll animation (starts frame 9)"
+
+    tech_roll_in:
+      covered_by: "Stay in place or retreat slightly, grab"
+      timing: "Same as tech roll away"
+
+    missed_tech:
+      covered_by: "Wait -> React to getup option"
+      options_after_missed_tech:
+        - "Getup attack (has invincibility)"
+        - "Stand up"
+        - "Roll left/right"
+      timing: "You have extra time - they're on ground"
+
+  training_method:
+    - "Use 20XX training pack with random tech options"
+    - "Focus on reacting to the MOTION, not guessing"
+    - "Start slow: tech in place vs. missed tech only"
+    - "Add one option at a time"
+
+  common_errors:
+    guessing:
+      description: "Committing before seeing the tech option"
+      fix: "Wait the extra frames, react don't predict"
+
+    same_option_always:
+      description: "Always dashing forward regardless of tech"
+      fix: "Practice stationary for tech-in-place reads"
+
+# =============================================================================
+# DI SITUATIONS
+# =============================================================================
+di:
+  category: "buffer"  # Should be automatic
+  input_window: "Last frame of hitlag"
+
+  universal_rules:
+    survival_di:
+      description: "DI perpendicular to knockback trajectory"
+      execution: "Hold stick 90 degrees from where you're being launched"
+      example: "Hit to the right? DI up-left or down-left"
+      when: "When being launched toward blast zone"
+
+    combo_di:
+      description: "DI to escape combo, usually away"
+      execution: "Hold away from opponent"
+      when: "When in combo and not near blast zone"
+
+    asdi_down:
+      description: "C-stick down to tech or land faster"
+      execution: "Hold C-stick down during hitlag"
+      when: "Low knockback moves, or when you want to tech"
+
+  vs_fox_upthrow:
+    # Based on KirbyKaze's guide: https://smashboards.com/threads/how-to-sdi-foxs-u-throw-u-air-and-not-die.217426/
+    situation: "Fox grabbed you at kill percent"
+    percent: "60%+"
+    critical_info: "This is Fox's kill confirm - escaping it is essential"
+
+    step_by_step:
+      step_1_di_the_throw:
+        input: "Hold BEHIND Fox (not just 'away' - specifically behind him)"
+        timing: "Hold direction before throw animation ends"
+        note: "You CANNOT SDI throws (except Puff fthrow) - don't mash, just hold"
+        why: "DI behind forces Fox to approach at an angle for uair, making it harder"
+
+      step_2_sdi_the_uair:
+        input: "When uair's first hit connects, SDI AWAY from Fox"
+        timing: "During the 3 frames of hitlag on uair's first hit"
+        methods:
+          quarter_circle: "More lenient timing, but less distance"
+          reset_stick: "Harder, gives 2 inputs same direction"
+        goal: "Escape before second hit (the killing hit) connects"
+
+    why_di_behind_matters:
+      explanation: "If you DI behind Fox, he has to turn around and approach at an angle"
+      result: "His uair hitbox won't hit you straight on - easier to SDI out"
+      if_di_straight_up: "Much harder to escape - need 2 frames of 90° SDI inputs"
+
+    common_mistakes:
+      - "DIing 'away' instead of specifically 'behind' - subtle but important difference"
+      - "Trying to SDI the throw (impossible except Puff fthrow)"
+      - "Panicking and mashing instead of holding consistent direction"
+      - "Giving up after first hit - keep SDI'ing, you might still escape"
+
+    training:
+      - "Have friend grab and upthrow repeatedly"
+      - "Focus on HOLDING DI behind first - don't worry about SDI yet"
+      - "Once DI is consistent, add SDI attempt on the uair"
+      - "Use 20XX to see if your inputs are registering"
+
+  vs_fox_shine:
+    situation: "Fox shined you on stage"
+    di_options:
+      di_away:
+        input: "Hold away from Fox"
+        result: "Harder for him to followup"
+      di_in:
+        input: "Hold toward Fox"
+        result: "Avoid tech chase, may enable escape"
+
+    notes: "Shine has fixed knockback - DI determines spacing, not survival"
+
+# =============================================================================
+# SDI SITUATIONS
+# =============================================================================
+sdi:
+  category: "buffer"  # Should be automatic on certain moves
+  execution: "Tap stick direction during hitlag (each tap = 6 units movement)"
+
+  priority_moves:
+    fox_uair:
+      method: "Quarter-circle away from Fox"
+      goal: "Escape before second hit connects"
+      timing: "Start immediately when hit"
+
+    fox_drill:
+      method: "SDI up and away"
+      goal: "Escape drill before all hits, punish Fox landing"
+      timing: "Mash as soon as drill connects"
+      notes: "Puff can SDI out and rest Fox on his landing"
+
+    marth_fair:
+      method: "SDI away from Marth"
+      goal: "Reduce combo potential"
+
+    multihit_moves:
+      general_rule: "SDI away from opponent's center"
+      notes: "More SDI inputs = more escape distance"
+
+  training:
+    - "Practice 'wiggling' stick during hitstun"
+    - "Use replays to check SDI input count"
+    - "1.0 avg SDI is low, 3.0+ is good"
+
+# =============================================================================
+# EDGEGUARD DECISION TREES
+# =============================================================================
+edgeguarding:
+  fox_vs_jigglypuff:
+    category: "anticipate"  # React to general option, commit to coverage
+
+    puff_recovery_options:
+      jumps:
+        count: 5
+        properties: "Each jump has startup, visible animation"
+        how_to_cover: "Bair wall - space bairs to intercept jump arcs"
+
+      pound:
+        properties: "Horizontal movement, significant endlag"
+        how_to_cover: "Wait for pound, punish endlag with bair/grab"
+        warning: "Pound can hit through some attacks"
+
+      low_recovery:
+        properties: "Rising with jumps from below stage"
+        how_to_cover: "Drop from ledge, shine spike, up-B back"
+        risk: "Lose stage control if you miss"
+
+    decision_tree:
+      step_1:
+        question: "Where is Puff?"
+        options:
+          high:
+            action: "Bair wall from stage"
+            reason: "Cover her jump paths, she must come down eventually"
+          level:
+            action: "Threaten with dash dance, react to commitment"
+            reason: "Force her to use resource to get past you"
+          low:
+            action: "Grab ledge or drop for shine spike"
+            reason: "Take away ledge, threaten low option"
+
+      step_2:
+        question: "How many resources does Puff have?"
+        options:
+          many_jumps:
+            action: "Be patient, wall her out"
+            reason: "Don't overcommit when she has options"
+          few_jumps:
+            action: "Pressure more aggressively"
+            reason: "She's running out of options"
+          only_pound:
+            action: "Bait pound, punish endlag"
+            reason: "Pound is committal and punishable"
+
+    common_errors:
+      overcommitting:
+        description: "Going offstage when Puff has many jumps"
+        result: "Puff goes around you, gets back free"
+        fix: "Count her jumps, only commit when she's low on resources"
+
+      passive_edgeguarding:
+        description: "Standing at ledge doing nothing"
+        result: "Puff resets to neutral for free"
+        fix: "Active bair wall, make her respect your presence"
+
+# =============================================================================
+# NEUTRAL GAME DECISIONS
+# =============================================================================
+neutral:
+  fox_vs_jigglypuff:
+    category: "anticipate"
+
+    safe_approaches:
+      laser_camping:
+        execution: "SH laser, dash back, repeat 2-3 times"
+        goal: "Build damage, force Puff to approach"
+        counter: "Puff powershield -> punish"
+        response: "Mix up timing and position"
+
+      drill_shine:
+        execution: "SHFFL drill -> shine -> assess"
+        when_safe: "When Puff is grounded, committal"
+        danger: "Puff in air can SDI out and rest"
+        followup_after_shine:
+          options:
+            - "Wavedash back (safe reset)"
+            - "Grab (if she's in shield)"
+            - "Uptilt (if shine connected)"
+
+      empty_hop_grab:
+        execution: "Short hop over Puff's crouch, land and grab"
+        why_it_works: "Beats crouch camping"
+        risk: "Predictable empty hops get rested"
+
+    dangerous_approaches:
+      full_hop_aerial:
+        why_bad: "Predictable landing, Puff crouches and rests"
+        alternative: "Land on platform or waveland away"
+
+      nair_on_shield_no_shine:
+        why_bad: "Puff shield grabs, upthrow rest at 60%+"
+        alternative: "Always shine after nair on shield"
+
+    puff_habits_to_exploit:
+      crouch_camping:
+        observation: "Puff crouches waiting to rest"
+        punish: "Empty hop grab, or run up shield bait"
+
+      rising_bair:
+        observation: "Puff approaches with rising bair"
+        punish: "Dash back, whiff punish with grab or uptilt"
+
+      platform_camping:
+        observation: "Puff sits on platform"
+        punish: "Laser from below, threaten uair through platform"
+
+# =============================================================================
+# MENTAL FRAMEWORK
+# =============================================================================
+mental_framework:
+  autopilot_tasks:
+    - "L-canceling - should never think about this"
+    - "Teching - input early and often"
+    - "DI - always hold a direction when hit"
+    - "SDI - always wiggle on multi-hit moves"
+
+  reaction_tasks:
+    - "Tech chase options (with practice)"
+    - "Edgeguard coverage (general option)"
+    - "Whiff punishes (they committed, you didn't)"
+
+  read_tasks:
+    - "Shield pressure response (too fast to react)"
+    - "Combo DI (usually autopilot, sometimes read)"
+    - "Rest avoidance (don't do risky things near crouching Puff)"
+
+  decision_tasks:
+    - "Approach vs. camp (read opponent tendencies)"
+    - "Edgeguard aggression (based on opponent resources)"
+    - "Risk assessment (do I need this stock or can I play safe?)"

@@ -1,0 +1,85 @@
+# Fox Tech Skill Definitions
+# Character-specific advanced techniques
+
+tech_skills:
+  shine_turnaround:
+    description: "Turnaround during shine jump cancel"
+    difficulty: 0.4
+    input_sequence:
+      - "down-b"
+      - "wait 4 frames"
+      - "hold back + jump"
+
+  waveshine:
+    description: "Shine into immediate wavedash"
+    difficulty: 0.5
+    input_sequence:
+      - "down-b"
+      - "wait 4 frames"
+      - "jump"
+      - "immediately airdodge diagonally down"
+    followups:
+      - grab
+      - upsmash
+      - another_shine
+
+  multishines:
+    description: "Consecutive grounded shines"
+    difficulty: 0.9
+    input_sequence:
+      - "down-b"
+      - "wait 4 frames"
+      - "jump"
+      - "immediately down-b before leaving ground"
+    notes: "Requires 1 frame jumpsquat shine timing"
+
+  shine_oos:
+    description: "Out of shield shine"
+    difficulty: 0.3
+    input_sequence:
+      - "release shield"
+      - "down-b (frame 1)"
+    frames_to_hitbox: 1
+
+  nair_shine:
+    description: "Falling nair into shine on landing"
+    difficulty: 0.4
+    input_sequence:
+      - "nair"
+      - "l-cancel on landing"
+      - "immediate down-b"
+
+  pillaring:
+    description: "Repeated shine -> aerial on fastfallers"
+    difficulty: 0.6
+    input_sequence:
+      - "shine"
+      - "jump cancel"
+      - "dair/nair"
+      - "l-cancel"
+      - "repeat"
+    optimal_targets:
+      - fastfallers
+      - mid_weights_low_percent
+
+  drill_shine:
+    description: "Dair into shine on grounded opponent"
+    difficulty: 0.5
+    input_sequence:
+      - "short hop dair"
+      - "l-cancel"
+      - "immediate down-b"
+    notes: "Works best at low percent"
+
+  firefox_angles:
+    description: "Knowledge of Firefox angle options"
+    difficulty: 0.2
+    notes: "18 possible angles, can be mixed up"
+    angles:
+      - straight_up
+      - diagonal_up_forward
+      - diagonal_up_back
+      - horizontal
+      - diagonal_down_forward
+      - diagonal_down_back
+      - straight_down

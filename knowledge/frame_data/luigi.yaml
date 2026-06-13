@@ -1,0 +1,395 @@
+# Luigi Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Smashboards
+
+character: LUIGI
+weight: 100
+fall_speed: 1.6  # Floaty
+jumpsquat: 4
+run_speed: 1.34  # Slow run but excellent wavedash
+
+# Luigi has the longest wavedash in the game - his primary movement tool
+
+# =============================================================================
+# MOVEMENT - LUIGI'S DEFINING TRAIT
+# =============================================================================
+movement:
+  wavedash:
+    distance: "Longest in the game"
+    why_important: "Luigi's ground speed is poor, but wavedash compensates entirely"
+    execution:
+      step_1: "Jump (X/Y)"
+      step_2: "On frame 5 (first airborne frame), press L/R + diagonal down"
+      step_3: "Luigi slides very far along ground"
+    timing: "4 frame jumpsquat, airdodge frame 5"
+    applications:
+      - "Primary movement option"
+      - "Approach with wavedash -> grab/nair"
+      - "Retreat with wavedash back"
+      - "Platform movement"
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 3
+    active_frames: "3-5 (strong), 6-29 (weak)"
+    total_frames: 44
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<3, 30>"
+    damage:
+      clean: 14
+      late: 10
+    properties:
+      - "Sex kick with long duration"
+      - "Frame 3 startup - very fast"
+      - "Primary combo tool"
+    applications:
+      combo_tool: "Nair -> jab is true combo (2 frame margin)"
+      oos: "Frame 7 OoS - excellent"
+      approach: "SHFFL nair is safe approach"
+    frame_advantage:
+      on_shield_lcanceled: "+8 at max damage"
+      note: "Can jab before opponent can act"
+
+  bair:
+    name: "Back Aerial"
+    startup: 6
+    active_frames: "6-9"
+    total_frames: 32
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<4, 25>"
+    damage: 14
+    properties:
+      - "Strong horizontal kick"
+      - "Primary kill move"
+    applications:
+      kill_move: "Kills at ~120%"
+      edgeguard: "Strong horizontal coverage"
+
+  dair:
+    name: "Down Aerial"
+    startup: 6
+    active_frames: "6-7"
+    total_frames: 44
+    landing_lag: 26
+    l_cancel_lag: 13
+    damage: 16
+    properties:
+      - "SPIKE on clean hit (frames 6-7)"
+      - "Late hit sends upward"
+    spike_vs_meteor: "TRUE SPIKE - cannot be meteor canceled"
+    applications:
+      edgeguard: "Strong spike offstage"
+      combo_ender: "Spike finishes stocks"
+
+  uair:
+    name: "Up Aerial"
+    startup: 5
+    active_frames: "5-6"
+    total_frames: 30
+    landing_lag: 15
+    l_cancel_lag: 7
+    damage: 14
+    properties:
+      - "Flip kick upward"
+      - "Strong vertical knockback"
+    applications:
+      kill_move: "Kills off top at high percent"
+      juggle: "Catches opponents above"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 7
+    active_frames: "7-12"
+    total_frames: 32
+    landing_lag: 18
+    l_cancel_lag: 9
+    damage:
+      clean: 12
+      late: 9
+    properties:
+      - "Karate chop forward"
+    applications:
+      edgeguard: "Covers horizontal recovery"
+      combo_tool: "Links into other aerials"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 2
+    active_frames: "2-4"
+    total_frames: 16
+    damage: 3
+    properties:
+      - "Frame 2 - very fast"
+    applications:
+      combo_followup: "Nair -> jab is guaranteed"
+      jab_reset: "Sets up tech chase"
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 5
+    active_frames: "5-12"
+    total_frames: 26
+    damage: 9
+    properties:
+      - "Cat swipe upward"
+      - "Chains into itself"
+    applications:
+      combo_tool: "Uptilt -> uptilt -> aerial at low percent"
+      anti_air: "Catches jumps"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 5
+    active_frames: "5-13"
+    total_frames: 28
+    damage: 9
+    properties:
+      - "Leg sweep"
+      - "Low profile during attack"
+    applications:
+      poke: "Safe low poke"
+      combo_starter: "Dtilt -> aerial"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 5
+    active_frames: "5-8"
+    total_frames: 26
+    damage: 10
+    properties:
+      - "Side kick"
+    applications:
+      spacing: "Keep opponents at range"
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 9
+    active_frames: "9-12"
+    total_frames: 39
+    damage: 17
+    properties:
+      - "Headbutt upward"
+      - "Strong kill move"
+    applications:
+      kill_move: "Kills at ~100%"
+      punish: "Punish laggy moves"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 6
+    active_frames: "6-7 (front), 14-15 (back)"
+    total_frames: 38
+    damage: 17
+    properties:
+      - "Breakdance sweep"
+      - "Hits both sides"
+    applications:
+      ledge_trap: "Covers getup options"
+      punish: "Fast startup punish"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 12
+    active_frames: "12-13"
+    total_frames: 36
+    damage: 15
+    properties:
+      - "Palm strike with explosion effect"
+      - "Strong kill move"
+    applications:
+      kill_move: "Kills at ~90%"
+      hard_read: "Punish predictable options"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  fireball:
+    name: "Fireball (Neutral-B)"
+    startup: 17
+    total_frames: 43
+    damage: 6
+    properties:
+      - "Floats forward slowly"
+      - "Good for approach coverage"
+    applications:
+      neutral: "Cover approaches"
+      edgeguard: "Cover recovery paths"
+
+  green_missile:
+    name: "Green Missile (Side-B)"
+    startup: "Variable based on charge"
+    charge_frames: "10-90 frames"
+    landing_lag: 41
+    damage:
+      min: 5
+      max: 26
+      misfire: 25
+    properties:
+      - "Charge for more distance and damage"
+      - "1/8 (12.5%) chance of MISFIRE"
+      - "Invincible frames 1-5 on release"
+    misfire:
+      chance: "12.5% (1 in 8)"
+      damage: 25
+      properties: "Much more distance and knockback"
+      hit_frames: "5-44"
+      total_frames: 74
+    applications:
+      recovery: "Horizontal recovery option"
+      mixup: "Misfire threat creates chaos"
+    warnings:
+      - "41 frames landing lag - very punishable"
+      - "Predictable recovery option"
+
+  super_jump_punch:
+    name: "Super Jump Punch (Up-B)"
+    startup: 5
+    active_frames: "5-23"
+    total_frames: 39
+    invincible: "5-8"
+    damage:
+      sweetspot: 25  # Frame 5 only
+      sourspot: 1
+    properties:
+      - "FIRE PUNCH on frame 5 (sweetspot) does massive damage/knockback"
+      - "Sourspot does 1% with no knockback"
+      - "Invincible frames 5-8"
+    sweetspot:
+      frames: "5 only (1 frame window)"
+      damage: 25
+      knockback: "Kills very early (~60%)"
+      execution: "Must hit on exact frame 5"
+    applications:
+      recovery: "Primary recovery"
+      oos: "Frame 9 OoS with invincibility"
+      kill_move: "Sweetspot kills extremely early"
+    warnings:
+      - "Sweetspot is 1 frame - very hard to land"
+      - "Sourspot is completely useless"
+
+  luigi_cyclone:
+    name: "Luigi Cyclone (Down-B)"
+    startup: 8
+    active_frames: "8-9, 11-12, 14-15, 17-18, 20-21, 23-24, 26-27, 29-30, 32-33, 35-36"
+    total_frames: 64
+    damage:
+      per_hit: 2
+      final_hit: 3
+    properties:
+      - "Can mash B to gain height in air"
+      - "Requires 'charge' to get aerial height"
+    charge_mechanic:
+      description: "Must use grounded cyclone to enable aerial height gain"
+      execution: "Use cyclone on ground, then aerial cyclone gains height when mashing"
+    applications:
+      recovery: "Significant vertical recovery when charged"
+      combo_escape: "Frame 8 active, can escape pressure"
+      mixup: "Rising cyclone catches opponents off guard"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 41
+
+throws:
+  upthrow:
+    damage: 6
+    applications:
+      combo_starter: "Upthrow -> aerials"
+
+  downthrow:
+    damage: 6
+    applications:
+      combo_starter: "Dthrow -> aerials at low percent"
+      tech_chase: "Forces tech at higher percent"
+
+  fthrow:
+    damage: 8
+    applications:
+      stage_position: "Send offstage"
+
+  bthrow:
+    damage: 10
+    properties:
+      - "Strongest throw knockback-wise"
+    applications:
+      kill_throw: "Can kill near ledge at high percent"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  nair_oos:
+    frames: 7  # Jumpsquat (4) + nair (3)
+    notes: "Fast and leads to combos"
+    use_when: "Punish unsafe aerials"
+
+  grab_oos:
+    frames: 7
+    notes: "Standard punish"
+
+  super_jump_punch_oos:
+    frames: 9
+    notes: "Invincible, sweetspot kills early but hard to hit"
+
+  wavedash_oos:
+    frames: "10-11"
+    notes: "Excellent repositioning due to wavedash distance"
+
+# =============================================================================
+# COMBOS AND CONFIRMS
+# =============================================================================
+combos:
+  nair_combos:
+    description: "Luigi's primary combo starter"
+    routes:
+      - "Nair -> Jab (guaranteed, 2 frame margin)"
+      - "Nair -> Grab"
+      - "Nair -> Dtilt"
+      - "Nair -> Nair at low percent"
+    frame_data:
+      nair_shield_advantage: "+8 at 15% damage (unstaled)"
+      note: "Fox/Falco cannot shine OoS before Luigi jabs"
+
+  wavedash_punishes:
+    description: "Wavedash in -> punish"
+    routes:
+      - "Wavedash -> Grab"
+      - "Wavedash -> Dsmash"
+      - "Wavedash -> Nair"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "Decent recovery with multiple options"
+  options:
+    super_jump_punch: "Primary vertical recovery"
+    green_missile: "Horizontal recovery, risky"
+    cyclone: "When charged, provides vertical recovery"
+  cyclone_recovery:
+    requirement: "Must use grounded cyclone to 'charge' aerial cyclone"
+    execution: "Mash B rapidly during aerial cyclone for height"
+    note: "Significant recovery option when available"

@@ -1,0 +1,333 @@
+# Samus Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, FightCore.gg
+
+character: SAMUS
+weight: 110
+fall_speed: 1.4  # Floaty
+jumpsquat: 3
+run_speed: 1.4
+
+# Samus is Melee's quintessential projectile zoner with strong defensive options
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 5
+    active_frames: "5-7 (strong), 8-37 (weak)"
+    total_frames: 50
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<4, 40>"
+    damage:
+      clean: 14
+      late: 10
+    properties:
+      - "Sex kick with long duration"
+      - "Excellent combo breaker"
+      - "Frame 5 makes it good OoS option"
+    applications:
+      oos: "Frame 8 OoS (jumpsquat 3 + startup 5)"
+      combo_breaker: "Fast enough to escape many combos"
+      edgeguard: "Long active frames cover recovery options"
+
+  bair:
+    name: "Back Aerial"
+    startup: 6
+    active_frames: "6-8"
+    total_frames: 30
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<4, 24>"
+    damage: 14
+    properties:
+      - "Strong horizontal knockback"
+      - "Fast startup for Samus"
+    applications:
+      kill_move: "Primary aerial kill move"
+      edgeguard: "Strong horizontal coverage"
+      wall_of_pain: "Can chain bairs offstage"
+
+  dair:
+    name: "Down Aerial"
+    startup: 18
+    active_frames: "18-21"
+    total_frames: 44
+    landing_lag: 26
+    l_cancel_lag: 13
+    damage: 16
+    properties:
+      - "METEOR SMASH - can be meteor canceled"
+      - "Very slow startup"
+    spike_vs_meteor: "METEOR SMASH - CAN be meteor canceled (jump/up-B after 8f hitlag)"
+    applications:
+      edgeguard: "Spike offstage (but can be canceled)"
+    warnings:
+      - "Slow startup makes it easy to see coming"
+      - "Opponent can meteor cancel with jump/up-B"
+
+  uair:
+    name: "Up Aerial"
+    startup: 8
+    active_frames: "8-9, 11-12, 14-15, 17-18, 20-21"
+    total_frames: 40
+    landing_lag: 22
+    l_cancel_lag: 11
+    damage:
+      per_hit: 3
+      total: "~15%"
+    properties:
+      - "Multi-hit drill upward"
+      - "Good juggle tool"
+    applications:
+      juggle: "Catches opponents above"
+      combo_extender: "Links into itself on floaties"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 6
+    active_frames: "6-10, 14-18, 22-26, 30-32"
+    total_frames: 56
+    landing_lag: 28
+    l_cancel_lag: 14
+    damage:
+      total: "~22%"
+    properties:
+      - "Multi-hit attack"
+      - "Long duration"
+    applications:
+      combo_tool: "Links into other aerials"
+      shield_pressure: "Multi-hit creates chip damage"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 3
+    active_frames: "3-4"
+    total_frames: 17
+    damage: 3
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 13
+    active_frames: "13-17"
+    total_frames: 39
+    damage: 13
+    properties:
+      - "Heel kick upward"
+      - "Good anti-air"
+    applications:
+      anti_air: "Catches jumps and platforms"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 8
+    active_frames: "8-12"
+    total_frames: 30
+    damage: 14
+    properties:
+      - "Explosive blast at feet"
+      - "Sends at low angle"
+    applications:
+      edgeguard_setup: "Low angle sends offstage"
+      poke: "Low-hitting attack"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 7
+    active_frames: "7-10"
+    total_frames: 32
+    damage: 10
+    properties:
+      - "Can be angled"
+    applications:
+      spacing: "Keep opponents at range"
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 11
+    active_frames: "11-14, 19-22, 27-30, 35-38, 43-46"
+    total_frames: 61
+    damage:
+      per_hit: 4
+      total: "~20%"
+    properties:
+      - "Multi-hit"
+      - "Long duration"
+    applications:
+      anti_air: "Covers aerial approaches"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 10
+    active_frames: "10-15 (front), 22-26 (back)"
+    total_frames: 49
+    damage:
+      front: 16
+      back: 14
+    properties:
+      - "Hits both sides"
+      - "Good ledge coverage"
+    applications:
+      ledge_trap: "Covers getup options"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 52
+    damage: 18
+    properties:
+      - "Strong kill move"
+      - "Can be angled"
+    applications:
+      punish: "Punish laggy moves"
+      kill_move: "Kills at ~100%"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  charge_shot:
+    name: "Charge Shot (Neutral-B)"
+    charge_time: "~144 frames for full charge"
+    startup_release: 16
+    damage:
+      min: 3
+      max: 26
+    properties:
+      - "Can store charge"
+      - "Powerful projectile when fully charged"
+    applications:
+      zoning: "Primary neutral tool"
+      punish: "Release to punish commitment"
+      edgeguard: "Cover recovery options"
+
+  missile:
+    name: "Missile (Side-B)"
+    startup: 17
+    types:
+      homing:
+        input: "Tap side-B"
+        damage: 5
+        properties: "Tracks opponent slowly"
+      super:
+        input: "Smash side-B"
+        damage: 12
+        properties: "Fast, straight trajectory"
+    applications:
+      zoning: "Control space with homing missiles"
+      punish: "Super missile punishes commitment"
+      recovery: "Can be used for horizontal recovery stall"
+
+  screw_attack:
+    name: "Screw Attack (Up-B)"
+    startup: 4
+    active_frames: "4-7 (grounded), 4-26 (aerial)"
+    total_frames: 44
+    invincible: "1-4"  # Early frames invincible
+    damage:
+      grounded: 12
+      aerial: 2
+    properties:
+      - "Invincible on startup (frames 1-4)"
+      - "Fast OoS option"
+    applications:
+      oos: "Frame 7 OoS with invincibility - very strong"
+      recovery: "Primary recovery option"
+      combo_escape: "Invincibility escapes pressure"
+
+  bomb:
+    name: "Bomb (Down-B)"
+    startup: 18
+    damage: 4
+    properties:
+      - "Drops a bomb that explodes on contact or timer"
+      - "Bomb jump technique for recovery"
+    applications:
+      recovery: "Bomb jump extends recovery"
+      edge_cancel: "Can edge cancel bomb lag"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 16  # Grapple beam
+    active_frames: "16-17"
+    total_frames: 61
+    notes: "Grapple beam - very long range but slow"
+  dash_grab:
+    startup: 16
+    active_frames: "16-17"
+    total_frames: 71
+
+throws:
+  upthrow:
+    damage: 9
+    applications:
+      combo_starter: "Upthrow -> aerials at low percent"
+
+  downthrow:
+    damage: 6
+    applications:
+      tech_chase: "Forces tech situation"
+
+  fthrow:
+    damage: 9
+    applications:
+      stage_position: "Send offstage for edgeguard"
+
+  bthrow:
+    damage: 8
+    applications:
+      stage_position: "Set up edgeguard"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  screw_attack_oos:
+    frames: 7  # Jumpsquat (3) + startup (4)
+    notes: "Invincible on startup - one of best OoS in game"
+    use_when: "Punish unsafe pressure, escape combos"
+
+  nair_oos:
+    frames: 8  # Jumpsquat (3) + nair (5)
+    notes: "Fast, good range"
+
+  grab_oos:
+    frames: 16
+    notes: "Long range but slow - grapple beam"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "Good recovery with multiple options"
+  options:
+    screw_attack: "Primary up-B recovery"
+    bomb_jump: "Use bomb explosion to boost recovery distance"
+    grapple: "Tether to ledge with grab"
+    missiles: "Stall with missile for timing mixups"
+  bomb_jump_tech:
+    description: "Drop bomb, fall into it, explosion boosts you up"
+    execution: "Down-B, fall, bomb explodes and gives extra height"
+    note: "Can be done multiple times for extended recovery"
+
+# =============================================================================
+# DEFENSIVE STRENGTHS
+# =============================================================================
+defensive:
+  crouch_cancel: "Heavy weight makes CC effective longer"
+  oos_screw_attack: "Invincible OoS is exceptional"
+  projectile_zoning: "Charge shot and missiles control space"

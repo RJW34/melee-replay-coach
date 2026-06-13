@@ -1,0 +1,68 @@
+# Situation Taxonomy
+# Defines game situations and their detection rules
+# Priority: higher value = checked first, lower = fallback
+
+situations:
+  neutral:
+    description: "Neither player has clear advantage"
+    detection:
+      - both_actionable: true
+      - neither_in_hitstun: true
+    priority: 0
+
+  advantage_combo:
+    description: "Player has opponent in combo"
+    detection:
+      - opponent_in_hitstun: true
+      - opponent_percent_range: [0, 80]
+    priority: 10
+
+  advantage_edgeguard:
+    description: "Opponent is offstage, player is onstage"
+    detection:
+      - opponent_offstage: true
+      - player_onstage: true
+    priority: 15
+
+  advantage_ledgetrap:
+    description: "Opponent is on ledge"
+    detection:
+      - opponent_on_ledge: true
+      - player_onstage: true
+    priority: 12
+
+  disadvantage_hitstun:
+    description: "Player is in hitstun/combo"
+    detection:
+      - player_in_hitstun: true
+    priority: 10
+
+  disadvantage_offstage:
+    description: "Player is offstage"
+    detection:
+      - player_offstage: true
+      - opponent_onstage: true
+    priority: 15
+
+  disadvantage_ledge:
+    description: "Player is on ledge"
+    detection:
+      - player_on_ledge: true
+    priority: 12
+
+  tech_chase:
+    description: "Opponent missed tech or is in knockdown"
+    detection:
+      - opponent_in_hitstun: false
+      - opponent_in_knockdown: true  # DOWN_WAIT_U/D, DOWN_BOUND_U/D states
+      - player_actionable: true
+    priority: 8
+
+  # Additional advantage situations
+  advantage_tech_chase:
+    description: "Player can react to opponent's getup option"
+    detection:
+      - opponent_lying_down: true  # DOWN_WAIT_U or DOWN_WAIT_D
+      - player_onstage: true
+      - player_actionable: true
+    priority: 11

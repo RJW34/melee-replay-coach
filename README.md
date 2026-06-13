@@ -1,0 +1,280 @@
+# Melee Replay Coach
+
+A complete Super Smash Bros. Melee replay analysis tool that parses .slp files, detects mistakes, classifies game situations, and provides actionable coaching feedback with integrated knockback calculations.
+
+## Features
+
+### Mistake Detection (8 Detectors)
+- **L-Cancel Detection** - Identifies missed L-cancels with extra lag calculation
+- **Missed Tech Detection** - Failed techs after tumble, severity scaled by followup damage
+- **DI Analysis** - No DI or suboptimal DI during knockback with calculator-verified grading
+- **Panic Option Detection** - Defensive options immediately after hitstun
+- **Dropped Punish Detection** - Suboptimal damage from openings
+- **Dropped Edgeguard Detection** - Opponent recovers for free
+- **Dropped Combo Detection** - Combo ends while opponent still in combo percent
+- **Predictable Recovery Detection** - Repetitive recovery patterns
+
+### Calculator Integration
+- Browser automation for iKneeData.com knockback calculations
+- Accurate DI grading (A-F) based on optimal knockback trajectories
+- Kill percent calculations for any move/percent/stage combination
+- SQLite caching for fast repeated queries
+
+### Output Formats
+- Rich CLI summary with color-coded statistics
+- JSON export with full typed data
+- Markdown reports with educational content
+- Frame timestamps for Slippi player review
+
+### GUI
+- Streamlit-based web interface
+- Tabs for Summary, Mistakes, DI Analysis, Punish Analysis, AI Analysis, Timeline
+- Calculator-enhanced analysis toggle
+- Export buttons for all formats
+
+## Installation
+
+### Requirements
+- Python 3.10+
+- Chromium browser (for calculator)
+
+### Basic Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/RJW34/melee-replay-analyzer.git
+cd melee-replay-analyzer
+
+# Install with all features
+pip install -e ".[all]"
+
+# Install browser for calculator
+playwright install chromium
+```
+
+### Minimal Installation (analysis only)
+
+```bash
+pip install -e .
+playwright install chromium
+```
+
+### Optional Dependencies
+
+```bash
+# Replay parsing (for .slp files)
+pip install -e ".[parsing]"
+
+# GUI
+pip install -e ".[gui]"
+
+# AI divergence analysis
+pip install -e ".[ml]"
+
+# Development tools
+pip install -e ".[dev]"
+```
+
+## Usage
+
+### Command Line Interface
+
+```bash
+# Basic analysis
+mra analyze game.slp
+
+# With calculator-enhanced DI grading
+mra analyze game.slp --calculator
+
+# With AI divergence analysis
+mra analyze game.slp --ai
+
+# JSON export
+mra analyze game.slp -f json -o analysis.json
+
+# Markdown report
+mra analyze game.slp -f markdown -o report.md
+
+# Frame timestamps for review
+mra analyze game.slp -f timestamps -o moments.txt
+
+# Launch GUI
+mra gui
+
+# Validate knowledge base
+mra validate
+```
+
+### Python API
+
+```python
+from mra.analysis import AnalysisEngine, analyze_game
+from mra.parsing import parse_replay
+
+# Basic analysis
+game = parse_replay("game.slp")
+result = AnalysisEngine().analyze(game)
+
+# With calculator enhancement
+result = analyze_game(
+    game,
+    calculator_enhanced=True,
+    player_character="fox",
+    opponent_character="marth",
+    stage="battlefield",
+)
+
+# Access results
+print(f"L-Cancel Rate: {result.stats.lcancel.rate:.1%}")
+print(f"Mistakes: {len(result.mistakes)}")
+for mistake in result.mistakes[:5]:
+    print(f"  - {mistake.description} @ frame {mistake.frame}")
+```
+
+### Calculator API
+
+```python
+from mra.calculator import BrowserCalculator, CalculatorQuery, Character, Stage
+
+async with BrowserCalculator() as calc:
+    # Basic knockback query
+    result = await calc.query(CalculatorQuery(
+        attacker=Character.FOX,
+        victim=Character.MARTH,
+        move="usmash",
+        percent=68,
+        stage=Stage.BATTLEFIELD,
+    ))
+    print(f"Kills: {result.kills}, KB: {result.knockback_units}")
+
+    # Find kill percent
+    kill_pct = await calc.find_kill_percent(
+        attacker=Character.FOX,
+        victim=Character.FOX,
+        move="usmash",
+        stage=Stage.BATTLEFIELD,
+    )
+    print(f"Fox usmash kills Fox at {kill_pct}%")
+
+    # Get optimal DI angle
+    optimal = await calc.get_optimal_di(
+        attacker=Character.MARTH,
+        victim=Character.FOX,
+        move="fsmash",
+        percent=80,
+        stage=Stage.FINAL_DESTINATION,
+    )
+    print(f"Optimal DI: {optimal}°")
+
+    # Compare actual DI to optimal
+    comparison = await calc.compare_di(query, actual_di_angle=45.0)
+    print(f"Grade: {comparison.di_grade} - {comparison.grade_explanation}")
+```
+
+## DI Grading System
+
+When calculator is available, DI mistakes are graded A-F:
+
+| Grade | Angle Difference | Survival Impact |
+|-------|------------------|-----------------|
+| A | ≤15° | Excellent, near-optimal |
+| B | ≤30° | Good, minor suboptimality |
+| C | ≤60° | Acceptable, noticeable impact |
+| D | ≤90° | Poor, significant impact |
+| F | >90° or no input | Opposite or no DI |
+
+## Mistake Severity
+
+Mistakes are scored 0.0-1.0:
+
+| Mistake Type | Severity Range | Calculation |
+|--------------|----------------|-------------|
+| Missed L-Cancel | 0.2 (fixed) | Minor, consistent penalty |
+| Missed Tech | 0.2-0.8 | Based on followup damage |
+| No DI | 0.6 (fixed) | Significant, always costly |
+| Bad DI | 0.4-0.6 | Based on angle difference |
+| Panic Option | 0.4 (fixed) | Moderate, common mistake |
+| Dropped Punish | 0.0-1.0 | missed_damage / 40 |
+| Dropped Edgeguard | 0.0-1.0 | opponent_percent / 120 |
+| Dropped Combo | 0.3-1.0 | Based on opponent percent |
+
+## Configuration
+
+### Cache Location
+Calculator results are cached in `.mra/calc_cache.db` in the project directory.
+
+### Knowledge Base
+YAML configuration files in `/knowledge`:
+- `characters/<char>/frame_data.yaml` - Move properties
+- `characters/<char>/punish_trees.yaml` - Optimal followups
+- `situations/taxonomy.yaml` - Situation definitions
+- `mistakes/universal.yaml` - Detector configurations
+- `templates/feedback.yaml` - Output templates
+
+## Development
+
+### Running Tests
+
+```bash
+# All unit tests (fast)
+pytest
+
+# Specific test file
+pytest tests/test_mistakes.py -v
+
+# Integration tests (require browser)
+pytest -m integration
+
+# With coverage
+pytest --cov=mra --cov-report=html
+```
+
+### Type Checking
+
+```bash
+mypy mra/
+```
+
+### Code Style
+
+```bash
+ruff check mra/
+ruff format mra/
+```
+
+## Project Structure
+
+```
+mra/
+├── cli.py                  # CLI entry point
+├── config.py               # Configuration
+├── parsing/                # .slp parsing (peppi-py)
+├── analysis/               # Mistake detectors, situation classifier
+├── calculator/             # iKneeData browser automation
+├── knowledge/              # YAML loading/schemas
+├── reporting/              # JSON/Markdown generation
+└── gui/                    # Streamlit app
+```
+
+## Reference Values
+
+Common kill percents (no DI, center stage):
+
+| Attacker | Victim | Move | Stage | Kill % |
+|----------|--------|------|-------|--------|
+| Fox | Marth | Up Smash | BF | ~68-72% |
+| Fox | Fox | Up Smash | BF | ~72-76% |
+| Marth | Fox | F-Smash (tipper) | FD | ~75-80% |
+| Falcon | Fox | Knee | FD | ~78-82% |
+| Fox | Puff | Up Smash | BF | ~55-60% |
+
+## License
+
+MIT
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Run tests: `pytest`
+4. Submit a pull request

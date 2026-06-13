@@ -1,0 +1,435 @@
+# Peach Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Smashboards (Royal Academy Finishing School)
+
+character: PEACH
+weight: 90
+fall_speed: 1.3  # Very floaty
+jumpsquat: 5
+run_speed: 1.24
+
+# Peach's defining traits: Float, turnips, powerful dsmash
+
+# =============================================================================
+# FLOAT MECHANIC
+# =============================================================================
+float:
+  description: "Peach can hover in place by holding jump after leaving ground"
+  activation:
+    from_ground: "Hold X/Y during jumpsquat, hold after leaving ground"
+    from_air: "Tap down on stick to activate float at any height"
+  duration: "~2.5 seconds"
+  properties:
+    - "Can use any aerial during float"
+    - "Float canceled aerials have NO landing lag"
+    - "Essential for Peach's combo and pressure game"
+
+  float_cancel:
+    description: "Landing during float cancels all aerial landing lag"
+    execution: "Float low to ground, aerial, land"
+    result: "0 frames of landing lag"
+    applications:
+      - "Safe aerial pressure on shield"
+      - "Extended combo strings"
+      - "Frame advantage on all aerials"
+    frame_advantage: "+2 on most float canceled aerials"
+    note: "Peach oscillates slightly during float, affecting exact frame advantage"
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 4
+    active_frames: "4-7 (strong), 8-27 (weak)"
+    total_frames: 39
+    landing_lag: 15
+    l_cancel_lag: 7
+    float_cancel_lag: 0
+    auto_cancel: "<3, 28>"
+    damage:
+      clean: 13
+      late: 5
+    properties:
+      - "Frame 4 startup"
+      - "Float cancel for 0 landing lag"
+    applications:
+      combo_tool: "FC nair -> grab/dsmash"
+      approach: "Float cancel nair is safe"
+      oos: "Frame 9 OoS"
+
+  bair:
+    name: "Back Aerial"
+    startup: 5
+    active_frames: "5-12"
+    total_frames: 32
+    landing_lag: 18
+    l_cancel_lag: 9
+    float_cancel_lag: 0
+    auto_cancel: "<4, 23>"
+    damage: 14
+    properties:
+      - "Strong horizontal kick"
+      - "Primary spacing tool"
+    applications:
+      spacing: "Float bair controls space"
+      kill_move: "Kills at ~130%"
+      edgeguard: "Strong horizontal coverage"
+
+  dair:
+    name: "Down Aerial"
+    startup: 12
+    active_frames: "12-13, 15-16, 18-19, 21-22"
+    total_frames: 49
+    landing_lag: 26
+    l_cancel_lag: 13
+    float_cancel_lag: 0
+    damage:
+      per_hit: 3
+      total: "~12%"
+    properties:
+      - "Multi-hit drill"
+      - "Float cancel extends combos"
+    applications:
+      combo_tool: "FC dair -> FC dair -> nair"
+      pressure: "Multi-hit on shield"
+
+  uair:
+    name: "Up Aerial"
+    startup: 6
+    active_frames: "6-11"
+    total_frames: 35
+    landing_lag: 18
+    l_cancel_lag: 9
+    float_cancel_lag: 0
+    damage: 14
+    properties:
+      - "Crown swipe upward"
+      - "Good juggle tool"
+    applications:
+      juggle: "Catches opponents above"
+      kill_move: "Kills off top at high percent"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 8
+    active_frames: "8-14"
+    total_frames: 38
+    landing_lag: 18
+    l_cancel_lag: 9
+    float_cancel_lag: 0
+    damage:
+      sweetspot: 15
+      sourspot: 14
+    properties:
+      - "Crown strike forward"
+      - "Good reach"
+    applications:
+      combo_tool: "FC fair -> grab at low percent"
+      kill_setup: "FC fair -> dsmash"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 3
+    active_frames: "3-5 (jab 1), 5-7 (jab 2)"
+    total_frames: "18 (jab 1), 21 (jab 2)"
+    damage: "3 (jab 1), 4 (jab 2)"
+    properties:
+      - "Fast double slap"
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 10
+    active_frames: "10-16"
+    total_frames: 34
+    damage: 13
+    properties:
+      - "Crown swipe upward"
+      - "Heart effect"
+    applications:
+      anti_air: "Catches jumps"
+      combo_starter: "Uptilt -> uair"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 13
+    active_frames: "13-14"
+    total_frames: 32
+    damage: 10
+    properties:
+      - "Low sweep with arm"
+      - "Pops up"
+    applications:
+      combo_starter: "Dtilt -> aerial"
+      poke: "Low-hitting"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 6
+    active_frames: "6-8"
+    total_frames: 30
+    damage: 10
+    properties:
+      - "Can be angled"
+      - "Side kick"
+    applications:
+      spacing: "Keep out option"
+
+  dash_attack:
+    name: "Dash Attack"
+    startup: 8
+    active_frames: "8-17 (strong), 18-26 (weak)"
+    total_frames: 54
+    damage:
+      strong: 12
+      weak: 6
+    properties:
+      - "Dual strike with palms"
+    applications:
+      tech_chase: "Cover tech options"
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 8
+    active_frames: "8-17 (body), 14-20 (arm)"
+    total_frames: 57
+    damage: 17
+    properties:
+      - "Ribbon twirl upward"
+    applications:
+      anti_air: "Catches jumps"
+      kill_move: "Kills at ~100%"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 6
+    active_frames: "6-7, 11-12, 16-17, 21-22"  # Four hits
+    total_frames: 44
+    damage:
+      per_hit: "6-8"
+      total: "~24-32%"
+    properties:
+      - "Four rapid strikes"
+      - "Extremely powerful"
+      - "Primary kill move"
+    applications:
+      punish: "Devastating on crouch cancel/missed tech"
+      ledge_trap: "Covers getup options"
+      kill_move: "Kills at ~80% all hits"
+    frame_data:
+      hits_on_frames: "6, 11, 16, 21"
+      each_hit_duration: "2 frames"
+      cooldown: "22 frames"
+      shield_advantage: "-23 (or -16 with shield drop)"
+    counterplay:
+      grab_beats_dsmash: "Must be active by frame 6"
+      attack_beats_dsmash: "Must be active by frame 4"
+      jump_escape: "4-frame jumpsquat characters can jump except at point blank"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 15
+    active_frames: "15-20"
+    total_frames: 60
+    damage:
+      golf_club: 18
+      frying_pan: 18
+      tennis_racket: 12
+    properties:
+      - "Randomly uses golf club, frying pan, or tennis racket"
+      - "Golf club and frying pan hit harder"
+    applications:
+      hard_read: "Punish predictable options"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  toad:
+    name: "Toad (Neutral-B)"
+    counter_active: "10-30"
+    total_frames: 62
+    damage: "Varies based on countered attack"
+    properties:
+      - "Counter move"
+      - "Toad sprays spores on attacker"
+    applications:
+      counter: "Punish predictable attacks"
+    warnings:
+      - "Very punishable if baited"
+
+  peach_bomber:
+    name: "Peach Bomber (Side-B)"
+    startup: 12
+    active_frames: "12-14"
+    total_frames: "50 (grounded), varies (aerial)"
+    damage: 15
+    properties:
+      - "Hip attack forward"
+      - "On shield, bounces back"
+    applications:
+      recovery: "Horizontal recovery option"
+      mixup: "Shield pressure mixup"
+
+  peach_parasol:
+    name: "Peach Parasol (Up-B)"
+    startup: 5
+    active_frames: "5-8 (rising), 9+ (float down)"
+    total_frames: "Variable"
+    damage: 5
+    properties:
+      - "Rising hit then floats down with parasol"
+      - "Can close parasol by pressing down"
+    applications:
+      recovery: "Primary vertical recovery"
+      oos: "Frame 10 OoS with rising hit"
+
+  turnip:
+    name: "Vegetable (Down-B)"
+    startup: 25  # Until turnip is pulled
+    total_frames: 37
+    properties:
+      - "Pulls turnip from ground"
+      - "Different turnip faces have different damage"
+      - "Can throw in multiple directions"
+      - "Z-drop releases on frame 1"
+
+    turnip_faces:
+      normal:
+        chance: "59.873%"
+        damage: 6
+        knockback: "Low"
+      wink:
+        chance: "10.257%"
+        damage: 10
+        knockback: "Medium"
+      dot_eyes:
+        chance: "8.547%"
+        damage: 16
+        knockback: "High"
+      stitch:
+        chance: "1.711%"
+        damage: 34
+        knockback: "Very high"
+        note: "Extremely rare and powerful"
+      # Also pulls: Mr. Saturn (1.711%), Bob-omb (0.427%), Beam Sword (0.427%)
+
+    throw_frame_data:
+      ground_forward: "Frame 10 release, 23 total"
+      ground_down: "Frame 9 release"
+      ground_up: "Frame 11 release"
+      z_drop: "Frame 1 release (in air only)"
+
+    applications:
+      neutral: "Throw turnips to control space"
+      edgeguard: "Throw at recovering opponents"
+      combo_setup: "Turnip hit -> aerial followup"
+      z_drop_combos: "Float -> aerial -> z-drop -> aerial"
+
+    vidjo_drop:
+      description: "Named after Vidjogamer"
+      execution: "During float, do an aerial then press Z at end of aerial"
+      result: "Turnip drops while maintaining float"
+      combo_example: "Float dair -> V-drop -> dair -> nair"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 41
+
+throws:
+  upthrow:
+    damage: 8
+    applications:
+      combo_starter: "Upthrow -> uair at low percent"
+
+  downthrow:
+    damage: 8
+    properties:
+      - "Bounces opponent on ground"
+    applications:
+      chain_grab: "Dthrow -> regrab on some characters at low %"
+      tech_chase: "Forces tech at mid percent"
+
+  fthrow:
+    damage: 10
+    applications:
+      stage_position: "Send offstage for edgeguard"
+
+  bthrow:
+    damage: 10
+    applications:
+      stage_position: "Set up edgeguard"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  nair_oos:
+    frames: 9  # Jumpsquat (5) + nair (4)
+    notes: "Fast and can float cancel"
+
+  grab_oos:
+    frames: 7
+    notes: "Standard punish"
+
+  parasol_oos:
+    frames: 10
+    notes: "Invincible rising hit"
+
+  dsmash_oos:
+    frames: 6  # Shield drop (0) + startup (6)
+    notes: "Shield drop -> dsmash is fast and devastating"
+
+# =============================================================================
+# COMBOS AND CONFIRMS
+# =============================================================================
+combos:
+  float_cancel_combos:
+    description: "Peach's primary combo game uses float canceling"
+    routes:
+      - "FC fair -> grab"
+      - "FC fair -> dsmash"
+      - "FC nair -> FC nair"
+      - "FC dair -> FC dair -> nair"
+      - "Float dair -> V-drop -> dair -> nair"
+    note: "All float canceled aerials have 0 landing lag"
+
+  dsmash_confirms:
+    description: "Setups into devastating dsmash"
+    routes:
+      - "FC fair -> dsmash"
+      - "Jab -> dsmash (at low percent)"
+      - "Turnip hit -> dsmash"
+      - "Dthrow -> dsmash (tech chase)"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "Excellent recovery with multiple options"
+  options:
+    parasol: "Primary vertical recovery"
+    peach_bomber: "Horizontal recovery"
+    float: "Extend recovery with float"
+    turnip_z_drop: "Z-drop turnip for small boost"
+  mixups:
+    - "Float low then parasol to ledge"
+    - "Peach bomber for horizontal mixup"
+    - "Double jump -> float to stall timing"

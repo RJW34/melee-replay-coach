@@ -1,0 +1,78 @@
+# Universal Mistakes
+# Applies to all characters
+
+mistakes:
+  missed_lcancel:
+    description: "Failed to L-cancel an aerial, resulting in extra landing lag"
+    severity: 0.2
+    detection:
+      type: frame_comparison
+      condition: |
+        player.action_state in LANDING_LAG_STATES
+        and player.landing_lag > character.moves[last_aerial].lcanceled_lag
+    context_needed:
+      - last_aerial_move
+    feedback_template: missed_lcancel
+
+  missed_tech:
+    description: "Hit the ground without teching after tumble"
+    severity: 0.4
+    detection:
+      type: state_transition
+      from_states:
+        - DAMAGE_FALL
+        - TUMBLE
+      to_states:
+        - DOWN_WAIT_U
+        - DOWN_WAIT_D
+        - PASSIVE_STAND_F_FAIL
+        - PASSIVE_STAND_B_FAIL
+    feedback_template: missed_tech
+
+  bad_di:
+    description: "DI trajectory was suboptimal for survival or combo escape"
+    severity: 0.5
+    detection:
+      type: trajectory_analysis
+      parameters:
+        survival_threshold: 0.15
+    feedback_template: bad_di
+
+  panic_option:
+    description: "Used a predictable defensive option immediately after hitstun"
+    severity: 0.3
+    detection:
+      type: state_sequence
+      pattern:
+        - state: HITSTUN
+        - within_frames: 5
+        - state:
+            - ESCAPE_F
+            - ESCAPE_B
+            - ESCAPE
+    context:
+      ignore_if: "opponent.distance < 15 and opponent.in_attack_state"
+    feedback_template: panic_option
+
+  dropped_edgeguard:
+    description: "Allowed opponent to recover for free from offstage"
+    severity: 0.5
+    detection:
+      type: situation_outcome
+      initial_situation: advantage_edgeguard
+      outcome: opponent_regained_stage
+      condition: |
+        opponent.percent > 40
+        and opponent.jumps_remaining == 0
+    feedback_template: dropped_edgeguard
+
+  no_di:
+    description: "No DI input during knockback"
+    severity: 0.6
+    detection:
+      type: frame_comparison
+      condition: |
+        player.in_hitstun
+        and abs(player.controller.stick_x) < 0.3
+        and abs(player.controller.stick_y) < 0.3
+    feedback_template: no_di

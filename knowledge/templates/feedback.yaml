@@ -1,0 +1,139 @@
+# Feedback Templates
+# Human-readable output for detected events
+
+templates:
+  game_summary: |
+    ## Game Analysis: {player_char} vs {opponent_char} on {stage}
+
+    **Result**: {result} | **Duration**: {duration}
+
+    ### Key Stats
+    - L-Cancel Rate: {lcancel_rate}% ({lcancels_hit}/{lcancels_total})
+    - Techs Missed: {techs_missed}
+    - Average Punish Damage: {avg_punish_damage}%
+    - Openings per Kill: {openings_per_kill}
+
+  missed_lcancel: |
+    **Missed L-Cancel** @ {timestamp} (Frame {frame})
+    - Move: {move_name}
+    - Extra lag: {extra_frames} frames
+    - Situation: {situation}
+    {context_note}
+
+  missed_tech: |
+    **Missed Tech** @ {timestamp} (Frame {frame})
+    - Resulted in: {outcome_state}
+    - Opponent punish: {opponent_followup_damage}%
+
+  bad_di: |
+    **Suboptimal DI** @ {timestamp} (Frame {frame})
+    - Survived to: {actual_percent}%
+    - Optimal would have survived to: {optimal_percent}%
+    - Recommendation: DI {recommended_direction}
+
+  no_di: |
+    **No DI** @ {timestamp} (Frame {frame})
+    - You took {knockback_percent}% without any DI input
+    - Stick position: ({stick_x}, {stick_y})
+    - Recommendation: DI {recommended_direction} in this situation
+
+  panic_option: |
+    **Panic Option** @ {timestamp} (Frame {frame})
+    - Used: {option_used}
+    - Consider: {alternatives}
+    - Opponent was: {opponent_state}
+
+  unsafe_option: |
+    **Predictable Pattern** @ {timestamp} (Frame {frame})
+    - Most common option: {most_common_option}
+    - Usage rate: {usage_rate_pct}
+    - Mix up your options to avoid getting read
+
+  dropped_edgeguard: |
+    **Dropped Edgeguard** @ {timestamp} (Frame {frame})
+    - Opponent recovered from: {recovery_position}
+    - Opponent had: {opponent_resources} (jumps/up-b)
+    - Consider: {suggested_coverage}
+
+  ai_divergence: |
+    **Decision Point** @ {timestamp} (Frame {frame})
+    - Situation: {situation}
+    - You chose: {user_action}
+    - AI predicted: {ai_action} ({ai_confidence}% confidence)
+    - Outcome: {outcome}
+    - {analysis_note}
+
+  suboptimal_punish: |
+    **Punish Optimization** @ {timestamp} (Frame {frame})
+    - You dealt: {actual_damage}%
+    - Optimal punish: {optimal_damage}% ({optimal_sequence})
+    - Difference: {damage_diff}%
+
+  good_play: |
+    **Nice Play** @ {timestamp} (Frame {frame})
+    - {description}
+    - Damage dealt: {damage}%
+
+  session_summary: |
+    ## Session Summary
+
+    **Games Analyzed**: {game_count}
+    **Overall Record**: {wins}-{losses}
+
+    ### Trends
+    - Average L-Cancel Rate: {avg_lcancel_rate}%
+    - Most Common Mistake: {common_mistake}
+    - Biggest Improvement Area: {improvement_area}
+
+    ### Recommendations
+    {recommendations}
+
+  # ============================================================================
+  # Calculator-enhanced feedback templates
+  # ============================================================================
+
+  # Kill confirm feedback
+  kill_confirm_missed:
+    severity: high
+    template: |
+      **Missed Kill Confirm** @ {timestamp}
+      Move: {move} kills {victim} at {kill_percent}% on {stage}
+      Opponent was at: {actual_percent}%
+      Frame: {frame}
+    calculator_required: true
+
+  kill_confirm_missed_fallback:
+    severity: high
+    template: |
+      **Possible Missed Kill** @ {timestamp}
+      Opponent at high percent ({actual_percent}%) - consider kill options
+      Frame: {frame}
+    calculator_required: false
+
+  # DI feedback
+  bad_di_death:
+    severity: high
+    template: |
+      **Suboptimal DI** @ {timestamp}
+      Died to {move} at {death_percent}%
+      Optimal DI: {optimal_angle}° → survive until {survival_percent}%
+      Your DI: {actual_angle}° (Grade: {di_grade})
+      Cost: {percent_diff}% survivability
+    calculator_required: true
+
+  bad_di_death_fallback:
+    severity: medium
+    template: |
+      **Check Your DI** @ {timestamp}
+      Died to {move} at {death_percent}%
+      DI Grade: {di_grade} (estimated)
+      Tip: DI perpendicular to launch angle for survival
+    calculator_required: false
+
+  di_saved_stock:
+    severity: info
+    template: |
+      **Good DI** @ {timestamp}
+      Survived {move} at {percent}%
+      DI Grade: {di_grade}
+    calculator_required: false

@@ -1,0 +1,96 @@
+# Fox Matchup Notes
+# Matchup-specific adjustments for detection and feedback
+
+matchups:
+  fox_vs_marth:
+    weight_class: mid
+    relevant_situations:
+      - "Marth's range means neutral favors spacing"
+      - "Dash dance and whiff punish heavy"
+    priority_mistakes:
+      - bad_di  # Marth can convert hard off bad DI
+      - missed_tech  # Tech chases are death
+    adjusted_severities:
+      missed_lcancel: 0.3  # Higher because Marth punishes hard
+      bad_di: 0.6
+    matchup_specific_tips:
+      - "DI up and away on throws at kill percent"
+      - "SDI fsmash tipper to survive longer"
+      - "Crouch cancel dtilt at low percent"
+
+  fox_vs_falco:
+    weight_class: fastfaller
+    relevant_situations:
+      - "Laser wars common in neutral"
+      - "Pillar combos work well"
+    priority_mistakes:
+      - missed_lcancel  # Both players punish hard
+      - dropped_waveshine
+    adjusted_severities:
+      missed_lcancel: 0.4
+      dropped_waveshine: 0.5
+    matchup_specific_tips:
+      - "Power shield lasers for free approach"
+      - "Pillar combos are very effective"
+      - "DI combos down and away generally"
+
+  fox_vs_sheik:
+    weight_class: mid
+    relevant_situations:
+      - "Sheik's ftilt walls can be difficult"
+      - "Needle camping can be frustrating"
+    priority_mistakes:
+      - bad_di
+      - missed_tech  # Tech chases are Sheik's bread and butter
+    adjusted_severities:
+      missed_tech: 0.6
+      bad_di: 0.5
+    matchup_specific_tips:
+      - "DI down and away on dthrow at low percent"
+      - "DI behind at high percent to avoid fair followups"
+      - "Mix up tech options heavily"
+
+  fox_vs_falcon:
+    weight_class: fastfaller
+    relevant_situations:
+      - "Both characters combo each other hard"
+      - "Neutral is heavily read-based"
+    priority_mistakes:
+      - missed_lcancel
+      - suboptimal_punish  # Need to maximize every opening
+    adjusted_severities:
+      suboptimal_punish: 0.6
+    matchup_specific_tips:
+      - "Upthrow upair is very strong"
+      - "Edgeguard aggressively - Falcon recovery is bad"
+      - "DI knee away to survive longer"
+
+  fox_vs_peach:
+    weight_class: floaty
+    relevant_situations:
+      - "Peach can wall with dsmash and nair"
+      - "Float makes combo routes different"
+    priority_mistakes:
+      - dropped_edgeguard
+      - bad_di
+    adjusted_severities:
+      dropped_edgeguard: 0.6  # Peach is very hard to edgeguard
+    matchup_specific_tips:
+      - "Upsmash is very strong in this matchup"
+      - "Ledge trump can be effective"
+      - "Drill is harder to use due to CC dsmash"
+
+  fox_vs_jigglypuff:
+    weight_class: floaty
+    relevant_situations:
+      - "Puff lives very long horizontally"
+      - "Rest punishes are deadly"
+    priority_mistakes:
+      - bad_di  # Dying to rest is usually DI related
+      - panic_option  # Puff punishes panic hard
+    adjusted_severities:
+      panic_option: 0.5
+    matchup_specific_tips:
+      - "DI upthrow behind to avoid rest"
+      - "Uptilt and upsmash are main kill options"
+      - "Don't be predictable with recovery"

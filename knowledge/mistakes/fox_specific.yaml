@@ -1,0 +1,100 @@
+# Fox-Specific Mistakes
+# Mistakes that are particular to Fox's gameplan
+
+mistakes:
+  missed_shine_oos:
+    description: "Failed to punish a punishable move on shield with shine OOS"
+    severity: 0.4
+    detection:
+      type: frame_comparison
+      condition: |
+        player.was_shielding
+        and opponent.attack_on_shield
+        and opponent.on_shield_advantage < -4
+        and player.next_action != SHINE
+    feedback_template: missed_shine_oos
+
+  dropped_waveshine:
+    description: "Failed to convert shine into wavedash followup"
+    severity: 0.3
+    detection:
+      type: state_sequence
+      pattern:
+        - state: SHINE
+        - within_frames: 20
+        - state:
+            - WAIT
+            - FALL
+    context:
+      ignore_if: "opponent.out_of_range or opponent.percent > 100"
+    feedback_template: dropped_waveshine
+
+  predictable_firefox:
+    description: "Used same Firefox angle multiple times in similar situations"
+    severity: 0.3
+    detection:
+      type: pattern_analysis
+      parameters:
+        window: 5  # Check last 5 Firefox uses
+        variance_threshold: 0.2
+    feedback_template: predictable_firefox
+
+  late_laser:
+    description: "Used laser when opponent was too close"
+    severity: 0.2
+    detection:
+      type: frame_comparison
+      condition: |
+        player.action_state == LASER
+        and opponent.distance < 30
+        and not opponent.in_hitstun
+    feedback_template: late_laser
+
+  suboptimal_shine_combo:
+    description: "Did not get maximum value from shine starter"
+    severity: 0.4
+    detection:
+      type: situation_outcome
+      initial_situation: shine_hit_grounded
+      outcome: combo_ended
+      condition: |
+        actual_damage < expected_damage * 0.7
+    feedback_template: suboptimal_punish
+
+  missed_pillar:
+    description: "Dropped pillaring combo on fastfaller"
+    severity: 0.4
+    detection:
+      type: state_sequence
+      pattern:
+        - state: SHINE
+        - opponent_state: DAMAGE_FLY
+        - within_frames: 30
+        - opponent_state: ACTIONABLE
+      condition: |
+        opponent.weight_class == fastfaller
+        and opponent.percent < 80
+    feedback_template: dropped_pillar
+
+  bad_laser_spacing:
+    description: "Got punished for laser due to poor spacing"
+    severity: 0.3
+    detection:
+      type: state_sequence
+      pattern:
+        - state: LASER_ENDLAG
+        - within_frames: 15
+        - state: DAMAGE
+    feedback_template: bad_laser_spacing
+
+  shine_spam:
+    description: "Used multiple shines without converting or resetting neutral"
+    severity: 0.2
+    detection:
+      type: pattern_analysis
+      parameters:
+        action: SHINE
+        count: 3
+        window_frames: 120
+        no_conversion: true
+    feedback_template: shine_spam

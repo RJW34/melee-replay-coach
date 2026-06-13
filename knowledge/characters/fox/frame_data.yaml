@@ -1,0 +1,187 @@
+# Fox Frame Data
+# Source: Various community frame data resources
+
+character: fox
+weight: 75
+fall_speed: 2.8
+fast_fall_speed: 3.4
+run_speed: 2.2
+walk_speed: 1.6
+air_speed: 0.83
+jumpsquat: 3
+dash_frames: 11
+
+moves:
+  jab:
+    action_states: [AttackS1]
+    total_frames: 16
+    hitbox_start: 2
+    hitbox_end: 2
+    iasa: 16
+
+  ftilt:
+    action_states: [AttackS3Hi, AttackS3, AttackS3Lw]
+    total_frames: 29
+    hitbox_start: 4
+    hitbox_end: 7
+    iasa: 29
+
+  utilt:
+    action_states: [AttackHi3]
+    total_frames: 29
+    hitbox_start: 5
+    hitbox_end: 12
+    iasa: 23
+
+  dtilt:
+    action_states: [AttackLw3]
+    total_frames: 19
+    hitbox_start: 7
+    hitbox_end: 8
+    iasa: 19
+
+  fsmash:
+    action_states: [AttackS4Hi, AttackS4, AttackS4Lw]
+    total_frames: 41
+    hitbox_start: 12
+    hitbox_end: 17
+    iasa: 41
+
+  usmash:
+    action_states: [AttackHi4]
+    total_frames: 41
+    hitbox_start: 7
+    hitbox_end: 18
+    iasa: 41
+
+  dsmash:
+    action_states: [AttackLw4]
+    total_frames: 39
+    hitbox_start: 6
+    hitbox_end: 21
+    iasa: 39
+
+  nair:
+    action_states: [AttackAirN]
+    total_frames: 45
+    hitbox_start: 4
+    hitbox_end: 32
+    autocancels: [1, 3, 33, 45]
+    landing_lag: 15
+    lcanceled_lag: 7
+    iasa: 36
+
+  fair:
+    action_states: [AttackAirF]
+    total_frames: 30
+    hitbox_start: 4
+    hitbox_end: 19
+    autocancels: [1, 3, 28, 30]
+    landing_lag: 18
+    lcanceled_lag: 9
+    iasa: 28
+
+  bair:
+    action_states: [AttackAirB]
+    total_frames: 35
+    hitbox_start: 4
+    hitbox_end: 18
+    autocancels: [1, 3, 22, 35]
+    landing_lag: 15
+    lcanceled_lag: 7
+    iasa: 22
+
+  uair:
+    action_states: [AttackAirHi]
+    total_frames: 36
+    hitbox_start: 7
+    hitbox_end: 16
+    autocancels: [1, 5, 27, 36]
+    landing_lag: 18
+    lcanceled_lag: 9
+    iasa: 36
+
+  dair:
+    action_states: [AttackAirLw]
+    total_frames: 49
+    hitbox_start: 5
+    hitbox_end: 26
+    autocancels: [1, 3, 45, 49]
+    landing_lag: 24
+    lcanceled_lag: 12
+    iasa: 49
+
+  shine:
+    action_states: [SpecialLw]
+    total_frames: 36
+    hitbox_start: 1
+    hitbox_end: 1
+    invuln_frames: [1, 1]
+    jump_cancelable: 4
+
+  firefox:
+    action_states: [SpecialHi, SpecialAirHi]
+    total_frames: 78
+    hitbox_start: 44
+    hitbox_end: 78
+    notes: "Charge time 43 frames"
+
+  laser:
+    action_states: [SpecialN, SpecialAirN]
+    total_frames: 41
+    hitbox_start: 12
+    hitbox_end: 12
+    iasa: 41
+
+  illusion:
+    action_states: [SpecialS, SpecialAirS]
+    total_frames: 32
+    hitbox_start: 18
+    hitbox_end: 32
+    notes: "Can shorten"
+
+  grab:
+    action_states: [Catch]
+    total_frames: 30
+    hitbox_start: 7
+    hitbox_end: 8
+
+  dashgrab:
+    action_states: [CatchDash]
+    total_frames: 40
+    hitbox_start: 8
+    hitbox_end: 9
+
+shield_oos_options:
+  shine:
+    frames: 1
+    input: "down-b"
+  nair:
+    frames: 7
+    input: "jump + A"
+  grab:
+    frames: 7
+    input: "A+R or Z"
+  roll:
+    frames: 4
+    input: "side + R"
+  wavedash:
+    frames: 13
+    input: "jump -> diagonal airdodge"
+
+on_shield:
+  nair:
+    shield_stun: 8
+    advantage: -7
+  dair:
+    shield_stun: 6
+    advantage: -9
+  bair:
+    shield_stun: 7
+    advantage: -8
+  uair:
+    shield_stun: 7
+    advantage: -11
+  fair:
+    shield_stun: 6
+    advantage: -12

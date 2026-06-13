@@ -1,0 +1,80 @@
+# Fox Punish Trees
+# Optimal followups from common starters
+# TODO: Fill in with domain expertise
+
+grab_followups:
+  vs_fastfaller:
+    - percent_range: [0, 15]
+      optimal: "upthrow -> upair"
+      expected_damage: 22
+      alternatives:
+        - "upthrow -> drill -> shine"
+        - "downthrow -> tech chase"
+
+    - percent_range: [15, 40]
+      optimal: "upthrow -> upair -> upair"
+      expected_damage: 35
+      alternatives:
+        - "upthrow -> bair"
+
+    - percent_range: [40, 80]
+      optimal: "upthrow -> upair"
+      expected_damage: 18
+      notes: "May need to read DI"
+
+    - percent_range: [80, 999]
+      optimal: "upthrow (kill confirm)"
+      expected_damage: 0
+      notes: "Can kill at platform height"
+
+  vs_floaty:
+    - percent_range: [0, 30]
+      optimal: "downthrow -> tech chase"
+      expected_damage: 20
+      alternatives:
+        - "upthrow -> bair"
+
+    - percent_range: [30, 80]
+      optimal: "upthrow -> bair"
+      expected_damage: 18
+
+    - percent_range: [80, 999]
+      optimal: "upthrow"
+      expected_damage: 0
+      notes: "Kill setup depending on stage"
+
+shine_followups:
+  grounded:
+    - percent_range: [0, 40]
+      optimal: "shine -> wavedash -> grab"
+      expected_damage: 12
+      notes: "Plus throw followup"
+
+    - percent_range: [40, 80]
+      optimal: "shine -> wavedash -> upsmash"
+      expected_damage: 18
+
+    - percent_range: [80, 999]
+      optimal: "shine -> wavedash -> upsmash"
+      expected_damage: 18
+      notes: "Can kill"
+
+  aerial:
+    - percent_range: [0, 999]
+      optimal: "shine -> bair/nair"
+      expected_damage: 15
+      notes: "Depends on position and DI"
+
+uptilt_followups:
+  vs_fastfaller:
+    - percent_range: [0, 30]
+      optimal: "uptilt -> uptilt -> upair"
+      expected_damage: 30
+
+    - percent_range: [30, 60]
+      optimal: "uptilt -> upair -> upair"
+      expected_damage: 28
+
+    - percent_range: [60, 999]
+      optimal: "uptilt -> upair"
+      expected_damage: 18

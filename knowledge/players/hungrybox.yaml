@@ -1,0 +1,282 @@
+# Player Profile: Hungrybox
+# One of the greatest Jigglypuff players in Melee history
+
+player:
+  tag: "Hungrybox"
+  aliases: ["Hbox", "HBox", "hungrybox", "HUNGRYBOX"]
+  main_character: "JIGGLYPUFF"
+  region: "Florida"
+  active_years: "2007-present"
+  ranking_peak: "#1 (Multiple years)"
+
+playstyle:
+  description: "Patient, defensive Puff who excels at punishing aggression and finding rest setups"
+
+  strengths:
+    - "Exceptional spacing and patience"
+    - "World-class rest punishes from grab and stray hits"
+    - "Adapts mid-set to opponent patterns"
+    - "Rarely drops edgeguards"
+    - "Clutch factor in close games"
+    - "Bair wall spacing is among the best ever"
+
+  tendencies:
+    neutral:
+      - "Favors platform camping on stages with platforms"
+      - "Uses rising bair as primary spacing tool"
+      - "Will crouch under many approaches to fish for rest"
+      - "Drifts back and uses pound for space control"
+      - "Rarely approaches - prefers to react and punish"
+
+    punish:
+      - "Grab leads to rest at kill percent with extremely high consistency"
+      - "Uptilt to rest is signature combo at mid percent"
+      - "Will gimp with bair/fair walls rather than go deep"
+      - "Uses sing setups at ledge occasionally"
+
+    defense:
+      - "SDI on multi-hit moves is excellent"
+      - "Will mash out of grab quickly"
+      - "Uses double jump armor to escape combos"
+      - "Survival DI is among the best - expects you to need extra hits"
+
+    recovery:
+      - "Uses all 5 jumps plus pound for maximum distance"
+      - "Frequently goes low to avoid edgeguarders"
+      - "Will stall with rising pound if opponent commits early"
+
+matchup_advice:
+  FOX:
+    general:
+      - "This is one of the most analyzed matchups in Melee history"
+      - "Fox wins through patient aggression - wait for openings, then commit hard"
+      - "Your goal: get Puff offstage and edgeguard, or rack up damage with upair chains"
+      - "Platform movement (wavelands, shield drops) is crucial to avoid grounded rest setups"
+
+    frame_data_reference:
+      # Key numbers to know for this matchup
+      rest_startup: 1  # Frame 1 active - tied with shine for fastest move
+      puff_jumpsquat: 5  # Frames before Puff leaves ground
+      upthrow_rest_guaranteed: "60%+"  # Puff can upthrow rest Fox at this %
+      fox_shine_oos: 4  # Fox's fastest OoS option
+      puff_grab_oos: 7  # Puff's grab OoS
+      drill_on_shield: -7  # Frame disadvantage, grabbable!
+
+    neutral_tips:
+      - "Do NOT approach predictably - Hungrybox excels at whiff punishing empty approaches"
+      - "Mix up your dash dance timing: vary between short dashes and full dash-dance length"
+      - "Platforms are your friend - threaten with delayed falling aerials through platform"
+      - "Empty hop grab beats crouch camping - run up, empty short hop, land and grab"
+      - "Laser camping is effective: shoot 2-3 lasers, then dash dance to bait approach"
+      - "When approaching: drill -> shine or nair -> shine, then assess - don't auto-follow up"
+
+    neutral_tips_detailed:
+      laser_camping:
+        execution: "Short hop, laser at peak, fast fall, L-cancel landing"
+        frame_data: "Laser startup is 10 frames aerial, deals 3% with no hitstun"
+        spacing: "Shoot from just outside Puff's dash attack range (~1/4 stage)"
+        pattern: "2-3 lasers, then dash dance to bait approach. If she shields, grab. If she jumps, anti-air."
+
+      empty_hop_grab:
+        execution: "Run toward crouching Puff, short hop over her, land, grab"
+        why_it_works: "Puff's crouch lowers her hurtbox under many attacks, but grab still connects"
+        risk: "If predictable, Puff can rest your landing (Rest is frame 1)"
+        mixup: "Sometimes full hop to bait the rest attempt, then punish her endlag"
+
+      approaching_with_drill:
+        execution: "SHFFL drill -> shine on hit or shield"
+        frame_data: "Drill active frame 5, 9 frames L-cancel lag. Shine active frame 1."
+        on_shield: "Drill is -7 on shield. Puff grab is 7 frames. You MUST shine to be safe."
+        followup_options:
+          - "Shine -> wavedash back (safe reset, -0 frame advantage)"
+          - "Shine -> grab (beats continued shield)"
+          - "Shine -> uptilt (if drill hit, continues combo)"
+
+    punish_tips:
+      - "Upthrow -> upair is your kill confirm at 60-80% (DI dependent, be ready to chase)"
+      - "Low percent combo: drill -> shine -> uptilt -> uptilt -> upair (mix up the uptilts)"
+      - "Grab at mid percent: upthrow -> upair platform tech chase or regrab"
+      - "At 0%: drill -> shine -> turnaround uptilt chains. Aim for 40-60% per opening"
+      - "Go for edgeguards every time - Puff's recovery is linear. Bair to cover jump, shine spike to cover low"
+      - "Shine -> bair offstage is risky but can get early kills. Practice the timing"
+
+    punish_tips_detailed:
+      zero_percent_combo:
+        opener: "Grab or Drill -> Shine"
+        execution: |
+          From grab: Upthrow -> uptilt (DI read) -> uptilt -> uptilt -> uair
+          From drill: Drill -> shine -> waveshine -> turnaround uptilt -> uptilt -> uair
+        damage_goal: "40-60% per opening"
+        di_adjustments:
+          no_di: "Uptilt chains directly, easy"
+          di_behind: "Turnaround uptilt or pivot grab"
+          di_away: "Dash forward, regrab or dash attack"
+        notes: "Hungrybox has excellent mash - expect him to escape grab early"
+
+      upthrow_uair_kill:
+        percent_range: "65-80% on most stages, 55-70% on Yoshi's Story (low ceiling)"
+        execution: |
+          1. Land grab (jab grab, dash grab, or raw grab)
+          2. Upthrow (mash A during throw for extra 2%)
+          3. Immediate double jump (don't wait)
+          4. Uair - aim for second hit to connect
+        di_response:
+          no_di: "Free kill, uair connects easily"
+          di_behind: "Turn around in air, uair may still connect"
+          strong_di: "May need to chase with drift, or give up"
+        sdi_counterplay: "Puff can SDI first uair hit away to escape. You can mixup with bair instead."
+        stage_notes:
+          yoshis: "Kills ~10% earlier due to low ceiling"
+          battlefield: "Side platforms can interfere - position grab correctly"
+          dreamland: "Kills later due to high ceiling"
+
+      edgeguard_flowchart:
+        step_1: "Identify Puff's position: high, level, or low"
+        high_recovery:
+          action: "Stay on stage, bair wall"
+          execution: "Short hop bair repeatedly, spacing to intercept her jump arcs"
+          frame_data: "Bair active frames 4-19, covers large area"
+          patience: "Puff has 5 jumps - don't overcommit until she's used most of them"
+        level_recovery:
+          action: "Dash dance at ledge, threaten both stage and ledge"
+          execution: "React to her commitment - grab if she goes stage, bair if she goes ledge"
+        low_recovery:
+          action: "Drop from ledge, shine spike, up-B back"
+          execution: "Fastfall off stage, DJ toward her, shine, immediate up-B to ledge"
+          frame_data: "Shine is frame 1, semi-spikes at 0 degrees"
+          risk: "If you miss, you may lose stage control or die"
+          when_to_go: "Only when Puff is low on jumps and must go to ledge"
+
+    avoid:
+      - "DON'T get grabbed above 60% - upthrow rest is guaranteed. Stay mobile, don't shield recklessly"
+      - "Avoid full hop aerials that land predictably - crouch rest punishes landing lag hard"
+      - "Don't recover high - Hungrybox will bair wall you. Go low and mix up with Firefox angles"
+      - "SAFE shield pressure examples: drill -> shine -> wavedash back, or nair -> shine -> waveland away. UNSAFE: any aerial on shield without a shine followup"
+      - "Never uptilt on Puff's shield - she can crouch out and rest before you can act"
+      - "Avoid drill on rising Puff - she can SDI out and rest you on landing"
+
+    avoid_detailed:
+      unsafe_shield_pressure:
+        bad_options:
+          aerial_no_shine:
+            why_bad: "Drill/nair on shield without shine is -7 or worse. Puff grabs in 7 frames."
+            what_happens: "She grabs you. At 60%+, upthrow rest kills."
+          uptilt_on_shield:
+            why_bad: "Puff can crouch out of shield. Her crouch lowers hurtbox under uptilt."
+            what_happens: "She crouches, you whiff, she rests. Rest is frame 1."
+        safe_alternatives:
+          - "Drill -> shine -> wavedash back (resets to neutral safely)"
+          - "Nair -> shine -> waveland away (repositions safely)"
+          - "Shine -> grab (if she stays in shield, you get grab)"
+
+      drill_on_rising_puff:
+        why_bad: "Drill is multi-hit. Puff can SDI each hit. Good SDI escapes drill entirely."
+        what_happens: "She SDIs out of drill, you land with 9 frames of lag, she rests you."
+        alternative: "Wait for her to land, punish landing instead. Or use nair (single hit)."
+
+      predictable_landing:
+        why_bad: "If Puff knows where you'll land, she crouches there. Rest is frame 1."
+        examples:
+          - "Full hop aerial that drifts forward - obvious landing spot"
+          - "Double jump aerial with no drift - falls straight down"
+        alternatives:
+          - "Land on platform instead of stage"
+          - "Waveland away after aerial to change landing spot"
+          - "Empty land sometimes to bait her crouch, then punish"
+
+    mental_notes:
+      - "Hungrybox is known for momentum shifts - if you get rested, take a breath, reset mentally"
+      - "Game 5 Hungrybox is historically clutch - maintain composure and stick to your gameplan"
+      - "If you have the lead, don't give it away with risky options - laser camp and make him approach"
+      - "He adapts fast - if something works twice, mix it up the third time"
+      - "Watch for crouch after you land - that's the rest setup. Land on platforms or waveland away"
+
+    reaction_vs_read:
+      # What you CAN react to (16+ frame window)
+      reactable:
+        - "Puff's jump startup (5 frames jumpsquat) - can anti-air if watching"
+        - "Pound endlag - you can punish after seeing pound whiff"
+        - "Tech options during edgeguard - general direction is reactable"
+      # What you CANNOT react to (must read/predict)
+      read_required:
+        - "Rest (frame 1) - if she's crouching near you, she's looking for it"
+        - "SDI out of drill - assume she will, don't auto-pilot followups"
+        - "DI on upthrow - commit to uair direction, may need to adjust"
+
+  FALCO:
+    general:
+      - "Lasers are your best tool - use them constantly to force approaches"
+      - "Pillar combos (dair -> shine -> dair) work well on Puff's floaty weight"
+      - "Your recovery is weak - be careful going offstage"
+
+    neutral_tips:
+      - "Laser from full hop height, then dash back - forces Puff to approach or take damage"
+      - "Dair -> shine is your main approach, but space it to hit tip of dair"
+      - "Short hop laser -> dair is a good mixup when she's trying to get in"
+      - "Use utilt as anti-air - catches rising Puff bairs"
+
+    punish_tips:
+      - "Dair -> shine -> dair -> shine loops until she's offstage"
+      - "At kill percent: bair is your best kill move, or upsmash if she's above you"
+      - "Grab -> fthrow at ledge sets up edgeguard"
+
+    avoid:
+      - "Don't recover low without your double jump - Puff gimps Falco for free with bair"
+      - "Don't full hop dair predictably - she can drift under and rest"
+      - "Side B recovery is death - she covers it easily with bair"
+
+  MARTH:
+    general:
+      - "Marth has great range but must space perfectly - one whiff = rest"
+      - "Tipper fair is your best spacing tool, learn the distance"
+      - "You win by walling her out and getting grabs for fthrow edgeguards"
+
+    neutral_tips:
+      - "Dash dance at tipper fair range - wait for her to approach, then punish"
+      - "Falling fair through platforms catches Puff trying to land on you"
+      - "Dtilt is great for catching her landings - low hitbox beats crouch"
+      - "Empty hop grab beats crouch camping - run up, short hop over crouch, grab"
+
+    punish_tips:
+      - "Grab at any percent: fthrow near ledge -> edgeguard is your kill setup"
+      - "Tipper fsmash kills early, but only use if you're certain it'll connect"
+      - "Upthrow -> uptilt -> tipper fair works at mid percent"
+      - "Edgeguard with dair or fair - cover her jumps"
+
+    avoid:
+      - "Don't get grabbed near ledge - bthrow rest is real"
+      - "Don't shield pound - it's safe and sets up her grab"
+      - "Avoid whiffing fsmash - she can punish the endlag with rest"
+      - "Don't fair on her shield - grab punish is free"
+
+  SHEIK:
+    general:
+      - "Historically one of Sheik's hardest matchups - you have to play patient"
+      - "Needle camping is your main neutral tool but requires good spacing"
+      - "You need to get grabs and edgeguard - don't try to trade hits"
+
+    neutral_tips:
+      - "Needle camp from max range - charge during her landing lag"
+      - "Fair walls can contest Puff's bair if you space it well"
+      - "Platform movement is crucial - drop through fair, waveland away"
+      - "Crouch under high bairs, then dash attack or grab"
+
+    punish_tips:
+      - "Grab -> dthrow -> tech chase is your main damage"
+      - "At high percent: fair offstage to edgeguard, or upsmash reads"
+      - "Ftilt catches her trying to land with fair"
+
+    avoid:
+      - "Don't get grabbed - Puff's combo game on Sheik is brutal (upthrow rest, uptilt rest)"
+      - "Avoid trading hits - Puff's bair beats most of your aerials"
+      - "Don't recover predictably - mix up your angles"
+      - "Shield pressure is dangerous - she can grab you out of anything"
+
+signature_moments:
+  - "EVO 2016 Grand Finals vs Armada"
+  - "Genesis 6 vs Mango - The Popoff"
+  - "Pound 2019 Losers Run"
+
+connect_codes:
+  - "HBOX#0"
+  - "HUNGRYBOX#0"

@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "melee-replay-coach"
+version = "0.1.0"
+description = "Coach Super Smash Bros. Melee players from replay analysis, calculator context, and actionable reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "MRA Team" }
+]
+keywords = ["melee", "smash", "slippi", "replay", "analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+]
+
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    # Calculator (required) - iKneeData browser automation
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+parsing = [
+    "peppi-py>=0.6.0",
+]
+ml = [
+    "torch>=2.0",
+]
+gui = [
+    "streamlit>=1.28",
+    "plotly>=5.0",
+    "pandas>=2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+all = [
+    "melee-replay-coach[parsing,ml,gui,dev]",
+]
+
+[project.scripts]
+mrc = "mra.cli:main"
+# Compatibility alias while the package still uses the mra namespace.
+mra = "mra.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RJW34/melee-replay-coach"
+Issues = "https://github.com/RJW34/melee-replay-coach/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mra"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+markers = [
+    "integration: marks tests as integration tests (require browser/external services)",
+    "replay: marks tests that require a real replay file",
+]

@@ -1,0 +1,409 @@
+# Marth Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Kadano's perfect Marth class
+
+character: MARTH
+weight: 87
+fall_speed: 2.2
+jumpsquat: 4
+run_speed: 1.6
+
+# Tipper mechanics:
+# Most of Marth's moves have a "tipper" hitbox at the sword's tip
+# Tipper deals more damage and knockback
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 4
+    active_frames: "4-7, 14-18"
+    total_frames: 48
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<4, 27>"
+    damage:
+      hit_1: 10
+      hit_2: 8
+    properties:
+      - "Two hits"
+      - "NO tipper hitbox (same damage throughout)"
+      - "Good combo tool"
+    applications:
+      combo_tool: "Nair -> grab at low percent"
+      safe_aerial: "Fast and safe"
+
+  bair:
+    name: "Back Aerial"
+    startup: 7
+    active_frames: "7-11"
+    total_frames: 38
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<4, 27>"
+    damage:
+      tipper: 13
+      non_tipper: 9
+    properties:
+      - "Has tipper"
+      - "Good range"
+    applications:
+      wall: "Wall of bairs for spacing"
+      edgeguard: "Cover jump options"
+
+  dair:
+    name: "Down Aerial"
+    startup: 6
+    active_frames: "6-9"
+    total_frames: 49
+    landing_lag: 24
+    l_cancel_lag: 12
+    damage:
+      spike: 13  # Active on frames 6-7
+      normal: 10
+    properties:
+      - "SPIKE on frames 6-7 (true spike, cannot be meteor canceled)"
+      - "Normal hitbox frames 8-9 (not a spike)"
+    # IMPORTANT: Marth dair is a TRUE SPIKE on frames 6-7 only
+    # Spikes CANNOT be meteor canceled - opponent cannot jump/up-B to escape
+    # Frames 8-9 are NOT spikes - just regular knockback
+    spike_vs_meteor: "TRUE SPIKE (frames 6-7 only) - cannot be meteor canceled"
+    timing_critical: "Must hit with frames 6-7 for spike - late hit (8-9) is not a spike"
+    applications:
+      edgeguard: "Spike offstage"
+      combo_ender: "Dair -> dead"
+
+  uair:
+    name: "Up Aerial"
+    startup: 5
+    active_frames: "5-10"
+    total_frames: 30
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<3, 19>"
+    damage:
+      tipper: 13
+      non_tipper: 9
+    properties:
+      - "Has tipper"
+      - "Good juggle tool"
+      - "Ken combo finisher"
+    applications:
+      juggle: "Primary juggle move"
+      combo_finisher: "Ken combo: fair -> dair or uair"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 4
+    active_frames: "4-7"
+    total_frames: 33
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<4, 27>"
+    iasa: 30
+    damage:
+      tipper: 13
+      non_tipper: "9-10"
+    properties:
+      - "Has tipper"
+      - "Frame 4 startup - very fast"
+      - "Primary neutral tool"
+    applications:
+      spacing: "Tipper fair controls space"
+      combo_tool: "Fair -> fair chains"
+      edgeguard: "Fair -> dair (Ken combo)"
+    ken_combo:
+      description: "Fair -> dair spike offstage"
+      execution: "Fair to send out, dair to spike"
+      percent_range: "Works at most percents"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 4
+    active_frames: "4-7"
+    total_frames: 25
+    damage: 5
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 6
+    active_frames: "6-12"
+    total_frames: 35
+    damage:
+      tipper: 12
+      non_tipper: 8
+    properties:
+      - "Arc hitbox"
+      - "Good anti-air"
+    applications:
+      anti_air: "Catches jumps"
+      combo_starter: "Uptilt -> uair"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 30
+    damage:
+      tipper: 10
+      non_tipper: 8
+    properties:
+      - "Low poke"
+      - "Pops up"
+    applications:
+      spacing: "Low poke at range"
+      combo_starter: "Dtilt -> aerial"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 8
+    active_frames: "8-11"
+    total_frames: 35
+    damage:
+      tipper: 13
+      non_tipper: 9
+    properties:
+      - "Tipper is strong"
+    applications:
+      spacing: "Keep out at tipper range"
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 13
+    active_frames: "13-16"
+    total_frames: 46
+    damage:
+      tipper: 18
+      non_tipper: 14
+    properties:
+      - "Sword thrust upward"
+      - "Hitbox is larger than sword model"
+    applications:
+      anti_air: "Catch jumps"
+      punish: "Punish laggy moves"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 6
+    active_frames: "6-8 (front), 16-18 (back)"
+    total_frames: 62
+    damage:
+      front_tipper: 17
+      front_base: 10
+      back_tipper: 14
+      back_base: 10
+    properties:
+      - "Hits both sides"
+      - "Good ledge coverage"
+    applications:
+      ledge_trap: "Cover getup options"
+      panic_option: "Fast startup hits both sides"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 10
+    active_frames: "10-13"
+    total_frames: 48
+    charge_frame: 4
+    damage:
+      tipper: 20
+      non_tipper: 14
+    properties:
+      - "Tipper is devastating"
+      - "Can be angled"
+    applications:
+      punish: "Punish laggy moves"
+      kill_move: "Tipper kills at ~80%"
+      hard_read: "Read getup/landing"
+    kill_percents:
+      tipper: "~80% from center"
+      non_tipper: "~120%"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  shield_breaker:
+    name: "Shield Breaker (Neutral-B)"
+    startup: 21  # Minimum
+    total_frames: 62  # Minimum
+    charge_max: 120
+    damage:
+      min: 7
+      max: 28
+    properties:
+      - "High shield damage"
+      - "Can break shields when charged"
+    applications:
+      shield_pressure: "Threaten shield break"
+      ledge_trap: "Punish ledge stall"
+
+  dancing_blade:
+    name: "Dancing Blade (Side-B)"
+    startup: 6
+    properties:
+      - "Four hit sequence"
+      - "Different finishers based on input"
+    applications:
+      mixup: "Vary finisher for mixups"
+      damage: "Racking damage when other options limited"
+
+  dolphin_slash:
+    name: "Dolphin Slash (Up-B)"
+    startup: 5
+    active_frames: "5-9"
+    total_frames: 44
+    invincible: "5-10"
+    damage: 13
+    properties:
+      - "Frame 5 startup"
+      - "Invincible frames 5-10"
+    applications:
+      recovery: "Primary recovery"
+      oos: "Invincible OoS option (risky)"
+
+  counter:
+    name: "Counter (Down-B)"
+    startup: 5
+    counter_active: "5-28"
+    total_frames: 59
+    damage: "7% minimum, 1.5x multiplier"
+    properties:
+      - "Counters any attack during active frames"
+      - "Damage based on attack countered"
+    applications:
+      mixup: "Predictable as primary defense"
+      edgeguard: "Counter recovery moves"
+    warnings:
+      - "Very punishable if baited"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 41
+  pivot_grab:
+    startup: 7
+    range: "Extended range"
+
+throws:
+  upthrow:
+    damage: 4
+    properties:
+      - "Chain grabs spacies on FD"
+    applications:
+      chain_grab_fd: "Uthrow -> regrab on spacies (FD only)"
+    chain_grab_percents:
+      vs_fox:
+        di_away: "0-16% regrab in place, 17-30% dash regrab"
+        covers_all: "30-44% standing uptilt covers all DI"
+      vs_falco: "Similar to Fox"
+
+  downthrow:
+    damage: 5
+    properties:
+      - "Forces tech at higher percent"
+    applications:
+      tech_chase: "Dthrow -> tech chase"
+      combo_starter: "Dthrow -> fair at low percent"
+
+  fthrow:
+    damage: 4
+    properties:
+      - "Low knockback, forces tech"
+      - "Chain grab at low percent"
+    applications:
+      chain_grab: "Fthrow -> regrab at 0-50% on many characters"
+      edgeguard_setup: "Fthrow at ledge -> edgeguard"
+
+  bthrow:
+    damage: 4
+    applications:
+      stage_position: "Reposition opponent"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  nair_oos:
+    frames: 8  # Jumpsquat (4) + nair (4)
+    notes: "Fast and safe"
+
+  grab_oos:
+    frames: 7
+    notes: "Good range on Marth grab"
+
+  dolphin_slash_oos:
+    frames: 9
+    notes: "Invincible but punishable"
+
+# =============================================================================
+# MOVEMENT & SPACING
+# =============================================================================
+movement:
+  dash_dance:
+    description: "Marth's best neutral tool"
+    applications:
+      - "Bait and punish whiffs"
+      - "Control space at tipper range"
+      - "React to opponent options"
+
+  spacing:
+    tipper_range: "Learn this range for maximum damage and safety"
+    notes: "Non-tipper hits are much weaker and less safe"
+
+# =============================================================================
+# EDGEGUARD
+# =============================================================================
+edgeguard:
+  overview: "Strong edgeguard with fair and dair"
+
+  fair:
+    application: "Send opponent offstage, follow with more fairs"
+
+  dair:
+    application: "Spike for early kills"
+    timing: "Must hit frames 6-7 for spike"
+
+  ken_combo:
+    description: "Fair -> dair offstage"
+    execution: "Fair to send out/up, dair to spike down"
+    notes: "Named after Ken, famous Marth player"
+
+  fsmash:
+    application: "Punish high recovery"
+    timing: "Read their option"
+
+# =============================================================================
+# CHAIN GRABS
+# =============================================================================
+chain_grabs:
+  on_fd:
+    description: "Marth's upthrow chain grab on spacies (FD only)"
+    vs_fox:
+      - "0-16%: DI away = regrab in place"
+      - "17-30%: DI away = dash before regrab"
+      - "30-44%: Standing uptilt covers all DI"
+      - "44%+: Tech chase or aerial followup"
+    vs_falco: "Similar percents to Fox"
+
+  fthrow_chaingrab:
+    description: "Fthrow chain grab near ledge"
+    characters: "Works on many characters at low percent"
+    execution: "Fthrow -> dash -> regrab"

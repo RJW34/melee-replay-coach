@@ -1,0 +1,398 @@
+# Captain Falcon Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Smashboards, S2J's guide
+
+character: CAPTAIN_FALCON
+weight: 104
+fall_speed: 2.9  # Fast faller
+jumpsquat: 4
+run_speed: 2.3  # Fastest run speed in game
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 7
+    active_frames: "7-25"
+    total_frames: 49
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<4, 33>"
+    damage:
+      clean: 14
+      late: 10
+    properties:
+      - "Sex kick with lingering hitbox"
+      - "Good combo tool"
+    applications:
+      combo_tool: "Dthrow -> nair is guaranteed on many characters"
+      approach: "SHFFL nair is safe approach"
+      combo_extender: "Chains into other aerials"
+
+  bair:
+    name: "Back Aerial"
+    startup: 10
+    active_frames: "10-18"
+    total_frames: 35
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "26>"
+    damage: 14
+    properties:
+      - "Strong horizontal knockback"
+      - "Good range"
+    applications:
+      kill_move: "Kills at ~120%"
+      edgeguard: "Strong edgeguard tool"
+      wall_of_pain: "Can chain bairs offstage"
+
+  dair:
+    name: "Down Aerial (Stomp)"
+    startup: 16
+    active_frames: "16-20"
+    total_frames: 52
+    landing_lag: 24
+    l_cancel_lag: 12
+    damage: 16
+    properties:
+      - "METEOR SMASH - sends opponent downward at ~270° angle"
+      - "Cannot be crouch canceled"
+      - "Nipple spike (chest hitbox) is stronger"
+    # IMPORTANT: Falcon stomp is a METEOR SMASH, not a true spike
+    # Meteors CAN be meteor canceled - opponent can jump/up-B after 8 frames of hitlag
+    # This is why stomp isn't always a guaranteed kill offstage
+    spike_vs_meteor: "METEOR SMASH - CAN be meteor canceled (jump/up-B after 8 frames hitlag)"
+    meteor_cancel_window: "8 frames after hitlag ends - opponent can escape with jump or up-B"
+    applications:
+      spike: "Primary spike move"
+      combo_starter: "Stomp -> knee on grounded opponents"
+      tech_chase: "Stomp on missed tech"
+    nipple_spike:
+      description: "Upper hitbox near Falcon's chest"
+      properties: "Stronger spike angle"
+
+  uair:
+    name: "Up Aerial"
+    startup: 6
+    active_frames: "6-12"
+    total_frames: 38
+    landing_lag: 15
+    l_cancel_lag: 7
+    damage: 13
+    properties:
+      - "Fast startup"
+      - "Good juggle tool"
+    applications:
+      juggle: "Primary juggle move"
+      combo_tool: "Links into knee"
+      kill_move: "Kills off top at high percent"
+
+  fair:
+    name: "Forward Aerial (Knee)"
+    startup: 14
+    active_frames:
+      strong: "14-16"  # Electric hitbox
+      weak: "17-32"    # Weak hitbox
+    total_frames: 53
+    landing_lag: 26
+    l_cancel_lag: 13
+    damage:
+      strong: 18  # Clean knee
+      weak: "5-6"  # Sour knee
+    properties:
+      - "Electric effect on strong hit"
+      - "One of strongest aerials in game"
+      - "Frame positive on shield when L-canceled"
+    applications:
+      kill_move: "Kills at 60-80% from edge"
+      combo_finisher: "End combos with knee"
+      shield_pressure: "L-canceled knee is + on shield"
+    knee_hitbox:
+      strong_frames: "14-16"
+      weak_frames: "17-32"
+      tip: "Hit with knee, not lower leg"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 4
+    active_frames: "4-7"
+    total_frames: 22
+    damage: 4
+    properties:
+      - "Gentleman (triple jab) is useful"
+    applications:
+      jab_reset: "Sets up tech chase"
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 8
+    active_frames: "8-11"
+    total_frames: 37
+    damage: 11
+    properties:
+      - "Can combo into itself"
+    applications:
+      combo_starter: "Uptilt chains at low percent"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 10
+    active_frames: "10-13"
+    total_frames: 35
+    damage: 12
+    properties:
+      - "Pops opponent up"
+      - "Can lead to tech chase"
+    applications:
+      combo_starter: "Dtilt -> aerial followups"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 9
+    active_frames: "9-11"
+    total_frames: 33
+    damage: 11
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 15
+    active_frames: "15-18"
+    total_frames: 53
+    damage: 17
+    properties:
+      - "Strong vertical knockback"
+      - "Decent anti-air"
+    applications:
+      punish: "Punish laggy moves"
+      kill_move: "Kills at ~100%"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 20
+    active_frames: "20-21 (front), 24-25 (back)"
+    total_frames: 65
+    damage: 18
+    properties:
+      - "Very slow"
+      - "Strong kill move"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 18
+    active_frames: "18-21"
+    total_frames: 59
+    damage: 20
+    properties:
+      - "Flaming elbow"
+      - "Strong kill move"
+    applications:
+      hard_read: "Punish predictable recovery/getup"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  falcon_punch:
+    name: "Falcon Punch (Neutral-B)"
+    startup: 53  # Ground
+    startup_aerial: 50
+    damage:
+      ground: 27
+      aerial: 28
+      reverse: 28
+    properties:
+      - "Extremely slow startup"
+      - "Reverse Falcon Punch is stronger"
+      - "Rarely used in competitive play"
+    applications:
+      hard_read: "Style move, very risky"
+
+  raptor_boost:
+    name: "Raptor Boost (Side-B)"
+    startup: 16
+    active_frames: "16-19"
+    total_frames: 56  # On hit
+    damage:
+      ground: 9
+      aerial: 8  # Spike in air
+    properties:
+      - "Ground version launches up"
+      - "Aerial version is a spike"
+    applications:
+      tech_chase: "Cover tech in place/missed tech"
+      edgeguard: "Aerial spike offstage"
+      combo_tool: "Side-B -> aerial followup"
+
+  falcon_dive:
+    name: "Falcon Dive (Up-B)"
+    startup: 5
+    grab_active: "5-19"
+    total_frames: 95
+    damage: 17  # If grab connects
+    properties:
+      - "Grabs opponent and explodes"
+      - "Can grab ledge"
+    applications:
+      recovery: "Primary recovery option"
+
+  falcon_kick:
+    name: "Falcon Kick (Down-B)"
+    startup: 15  # Ground
+    active_frames: "15-27"
+    damage:
+      ground: 15
+      aerial: 14
+    properties:
+      - "Aerial version goes diagonally down"
+    applications:
+      recovery_mixup: "Aerial falcon kick to mix up recovery"
+      movement: "Quick horizontal movement"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 41
+
+throws:
+  upthrow:
+    damage: 4
+    applications:
+      platform_tech_chase: "Sets up platform tech chase"
+
+  downthrow:
+    damage: 7
+    properties:
+      - "Primary combo throw"
+      - "Chain grabs many characters"
+    applications:
+      chain_grab: "Dthrow -> regrab on floaties"
+      combo_starter: "Dthrow -> nair/knee/uair"
+    percent_ranges:
+      vs_fastfallers: "Tech chase or chain grab depending on DI"
+      vs_floaties: "Dthrow -> knee is guaranteed at mid percent"
+      vs_puff: "Dthrow -> knee is true combo"
+
+  fthrow:
+    damage: 9
+    applications:
+      stage_position: "Send offstage"
+
+  bthrow:
+    damage: 9
+    applications:
+      stage_position: "Send offstage"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  nair_oos:
+    frames: 11  # Jumpsquat (4) + nair (7)
+    notes: "Primary OoS punish"
+
+  uair_oos:
+    frames: 10
+    notes: "Good for opponents above"
+
+  grab_oos:
+    frames: 7
+    notes: "Standard punish"
+
+# =============================================================================
+# COMBO FLOWCHARTS
+# =============================================================================
+combos:
+  general_philosophy: "Hit them -> any aerial -> any aerial -> knee"
+
+  from_grab:
+    vs_fastfallers:
+      description: "Dthrow -> tech chase or chain grab"
+      options:
+        - "Dthrow -> side-b covers tech in place/missed tech"
+        - "Dthrow -> stomp on missed tech"
+        - "Dthrow -> knee on missed tech"
+
+    vs_floaties:
+      description: "Dthrow -> guaranteed knee"
+      options:
+        - "Dthrow -> knee (guaranteed on Puff/Peach)"
+        - "Dthrow -> nair at low percent"
+        - "Dthrow -> uair for juggles"
+
+  stomp_combos:
+    on_ground: "Stomp -> knee at mid-high percent"
+    notes: "Stomp pops up, knee finishes"
+
+  uair_strings:
+    description: "Juggle with uairs, finish with knee"
+    execution: "Uair -> uair -> knee"
+
+# =============================================================================
+# TECH CHASE
+# =============================================================================
+tech_chase:
+  overview: "Falcon has excellent tech chase due to speed"
+
+  options:
+    missed_tech:
+      - "Stomp (spike/launcher)"
+      - "Knee (kill)"
+      - "Grab (regrab)"
+      - "Raptor boost (covers tech in place too)"
+
+    tech_in_place:
+      - "Stomp (timing dependent)"
+      - "Grab (safest)"
+
+    tech_roll:
+      - "Dash -> stomp/knee/grab"
+      - "Reaction based for Falcon"
+
+  reaction_window: "~18 frames - reactable with practice"
+
+# =============================================================================
+# MOVEMENT
+# =============================================================================
+movement:
+  run_speed: "2.3 - Fastest in game"
+  dash_dance: "Excellent due to speed"
+
+  moonwalk:
+    description: "Backdash that maintains forward momentum"
+    applications:
+      - "Bait and punish"
+      - "Extend grab range"
+      - "Style points"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "Mediocre recovery, but fast fall makes mixups possible"
+
+  options:
+    falcon_dive: "Primary up-B, sweetspot ledge"
+    falcon_kick: "Aerial FK for horizontal distance"
+    side_b: "Horizontal, but risky"
+
+  mixups:
+    - "Fast fall to ledge vs high recovery"
+    - "Aerial falcon kick to stage"
+    - "Double jump -> up-B sweetspot"

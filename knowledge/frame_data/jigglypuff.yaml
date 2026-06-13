@@ -1,0 +1,429 @@
+# Jigglypuff Frame Data - Super Smash Bros. Melee
+# Sources: meleeframedata.com, SmashWiki, Smashboards
+
+character: JIGGLYPUFF
+weight: 60  # Lightest character in the game
+fall_speed: 1.3  # Very floaty
+air_speed: 1.35  # Fastest air speed in the game
+jumpsquat: 5
+jumps: 5  # 5 midair jumps
+
+# =============================================================================
+# AERIAL ATTACKS
+# =============================================================================
+aerials:
+  nair:
+    name: "Neutral Aerial"
+    startup: 6
+    active_frames: "6-29"
+    total_frames: 39
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<4, 30>"
+    damage:
+      clean: 12
+      late: 9
+    properties:
+      - "Sex kick with lingering hitbox"
+      - "Good for combo escapes"
+    applications:
+      combo_escape: "Use to escape juggles"
+      edgeguard: "Covers wide area"
+
+  bair:
+    name: "Back Aerial"
+    startup: 9
+    active_frames: "9-12"
+    total_frames: 32
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<6, 24>"
+    damage: 13
+    properties:
+      - "Puff's primary neutral tool"
+      - "Incredible range and priority"
+      - "Core of 'wall of pain' technique"
+    applications:
+      neutral: "Primary spacing tool - rising bair controls space"
+      edgeguard: "Wall of pain chains bairs offstage"
+      kill_move: "Kills at high percent near edge"
+    wall_of_pain:
+      description: "Chain multiple bairs while drifting offstage to gimp"
+      execution: "Short hop bair, drift forward, double jump bair, repeat"
+      percent_range: "Works at any percent near edge"
+
+  dair:
+    name: "Down Aerial"
+    startup: 8
+    active_frames: "8-31"
+    total_frames: 44
+    landing_lag: 18
+    l_cancel_lag: 9
+    auto_cancel: "<5, 35>"
+    damage:
+      clean: 10
+      late: 6
+    properties:
+      - "Drill kick, multiple hits"
+      - "Can lead to rest at certain percents"
+    applications:
+      combo_starter: "Dair -> rest works on grounded opponents"
+
+  uair:
+    name: "Up Aerial"
+    startup: 9
+    active_frames: "9-13"
+    total_frames: 39
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<6, 25>"
+    damage: 15
+    properties:
+      - "Strong vertical kill move"
+      - "Good for juggling"
+    applications:
+      juggle: "Catches opponents above"
+      kill_move: "Kills off top at high percent"
+
+  fair:
+    name: "Forward Aerial"
+    startup: 8
+    active_frames: "8-25"
+    total_frames: 38
+    landing_lag: 15
+    l_cancel_lag: 7
+    auto_cancel: "<6, 29>"
+    damage:
+      clean: 12
+      late: 9
+    properties:
+      - "Similar to nair but forward facing"
+    applications:
+      edgeguard: "Alternative to bair for edgeguarding"
+
+# =============================================================================
+# GROUND ATTACKS
+# =============================================================================
+ground_attacks:
+  jab:
+    name: "Jab"
+    startup: 6
+    active_frames: "6-7"
+    total_frames: 23
+    damage: 3
+    properties:
+      - "Slow for a jab"
+    applications:
+      jab_reset: "Sets up rest on missed tech"
+
+  uptilt:
+    name: "Up Tilt"
+    startup: 9
+    active_frames: "9-14"
+    total_frames: 34
+    damage: 10
+    properties:
+      - "Good anti-air"
+      - "Sets up for rest at certain percents"
+    applications:
+      combo_starter: "Uptilt -> rest is guaranteed at mid percent"
+      uptilt_rest_percent: "~30-60% on most characters"
+
+  downtilt:
+    name: "Down Tilt"
+    startup: 10
+    active_frames: "10-11"
+    total_frames: 31
+    damage: 10
+    properties:
+      - "Low sweep"
+
+  ftilt:
+    name: "Forward Tilt"
+    startup: 9
+    active_frames: "9-13"
+    total_frames: 30
+    damage: 10
+
+# =============================================================================
+# SMASH ATTACKS
+# =============================================================================
+smash_attacks:
+  upsmash:
+    name: "Up Smash"
+    startup: 15
+    active_frames: "15-18"
+    total_frames: 49
+    damage: 15
+    properties:
+      - "Headbutt upward"
+      - "Puff becomes intangible during headbutt"
+
+  downsmash:
+    name: "Down Smash"
+    startup: 9
+    active_frames: "9-10 (front), 19-20 (back)"
+    total_frames: 45
+    damage: 13
+    properties:
+      - "Hits both sides"
+
+  fsmash:
+    name: "Forward Smash"
+    startup: 15
+    active_frames: "15-17"
+    total_frames: 43
+    damage: 18
+    properties:
+      - "Strong kill move"
+      - "Punishable on whiff"
+
+# =============================================================================
+# SPECIAL MOVES
+# =============================================================================
+specials:
+  rest:
+    name: "Rest (Down-B)"
+    startup: 1  # FRAME 1 ACTIVE
+    active_frames: "1"
+    total_frames: 249  # ~4 seconds of vulnerability
+    endlag: 223  # Frames after hitbox before actionable
+    intangible: "1-26"
+    damage: 20  # Base, increases with staling
+    knockback: "Highest base knockback in the game"
+    properties:
+      - "Frame 1 active hitbox - fastest move tied with Fox shine"
+      - "26 frames of intangibility"
+      - "Kills Fox at ~25%+ depending on stage and DI"
+      - "Massive endlag if missed (223 frames / 3.7 seconds)"
+      - "Hitbox is inside Puff's body - must overlap opponent"
+    applications:
+      punish: "Punish any whiffed or laggy move"
+      combo_ender: "Upthrow rest, uptilt rest, grab rest"
+    kill_percents:
+      vs_fox: "~25%+ (can be earlier with bad DI)"
+      vs_falco: "~20%+ (lighter than Fox)"
+      vs_marth: "~30%+"
+      vs_sheik: "~28%+"
+      vs_falcon: "~35%+"
+    setups:
+      upthrow_rest: "Guaranteed at 60-80% on most characters"
+      uptilt_rest: "Guaranteed at ~30-60%"
+      jab_reset_rest: "After missed tech"
+      raw_rest: "Punish laggy moves, read landings"
+
+  pound:
+    name: "Pound (Side-B)"
+    startup: 14
+    active_frames: "14-24"
+    total_frames: 46
+    damage: 13
+    properties:
+      - "Stalls vertical momentum significantly"
+      - "Grants horizontal distance"
+      - "Breaks shields if they're low"
+    applications:
+      recovery: "Extends horizontal recovery"
+      stall: "Stall in air to bait opponent commitment"
+      shield_break: "Pound has high shield damage"
+
+  sing:
+    name: "Sing (Up-B)"
+    startup: 21
+    active_frames: "21-85"
+    total_frames: 136
+    properties:
+      - "Puts nearby grounded opponents to sleep"
+      - "Does not affect airborne opponents"
+      - "Very situational"
+    applications:
+      ledge_trap: "Rare ledge coverage option"
+
+  rollout:
+    name: "Rollout (Neutral-B)"
+    properties:
+      - "Charge move, rarely used competitively"
+      - "Recovery mixup at best"
+
+# =============================================================================
+# GRAB GAME
+# =============================================================================
+grab:
+  standing:
+    startup: 7
+    active_frames: "7-8"
+    total_frames: 31
+  dash_grab:
+    startup: 12
+    active_frames: "12-14"
+    total_frames: 41
+
+throws:
+  upthrow:
+    name: "Up Throw"
+    damage: 10
+    properties:
+      - "Primary throw for rest setups"
+      - "Upthrow rest is guaranteed at certain percents"
+    applications:
+      rest_setup: "Upthrow -> rest at 60-80% on most characters"
+
+  downthrow:
+    name: "Down Throw"
+    damage: 8
+    properties:
+      - "Can tech chase"
+
+  fthrow:
+    name: "Forward Throw"
+    damage: 10
+    applications:
+      stage_position: "Send opponent offstage for edgeguard"
+
+  bthrow:
+    name: "Back Throw"
+    damage: 10
+    properties:
+      - "Can set up rest at certain percents near ledge"
+    applications:
+      bthrow_rest: "Bthrow -> rest near ledge"
+
+# =============================================================================
+# RECOVERY
+# =============================================================================
+recovery:
+  overview: "One of the best recoveries in the game"
+  resources:
+    jumps: 5
+    pound: "Extends horizontal distance, stalls vertical"
+  properties:
+    - "5 midair jumps provide incredible distance"
+    - "Fastest air speed lets Puff drift far"
+    - "Pound stalls and extends horizontally"
+    - "No traditional up-B recovery (Sing is useless for recovery)"
+  mixups:
+    go_low: "Use jumps from below, harder to edgeguard"
+    go_high: "Drift back with bairs to wall out edgeguarder"
+    stall_with_pound: "If opponent commits early, pound to stall then punish"
+
+# =============================================================================
+# OUT OF SHIELD OPTIONS
+# =============================================================================
+oos_options:
+  rest_oos:
+    frames: 6  # Jumpsquat (5) + rest (1)
+    notes: "Tied for fastest OoS with frame 1 rest"
+    use_when: "Opponent does unsafe move on shield and is overlapping you"
+
+  nair_oos:
+    frames: 11  # Jumpsquat (5) + nair (6)
+    notes: "Standard punish for unsafe aerials"
+
+  grab_oos:
+    frames: 7
+    notes: "Punish moves that are -8 or worse"
+
+  upsmash_oos:
+    frames: 8
+    notes: "Intangible head during hitbox"
+
+# =============================================================================
+# DEFENSIVE OPTIONS
+# =============================================================================
+defensive:
+  crouch:
+    properties:
+      - "Puff's crouch is very low"
+      - "Ducks under many moves"
+      - "Key for crouch -> rest setups"
+    applications:
+      crouch_rest: "Crouch under attack -> rest on landing lag"
+
+  spotdodge:
+    intangible: "2-16"
+    total: 26
+
+  roll:
+    intangible: "4-17"
+    total: 34
+
+# =============================================================================
+# VS FOX MATCHUP DATA
+# =============================================================================
+vs_fox:
+  key_percents:
+    rest_kills_fox: "~25%+"
+    upthrow_rest: "60-80%"
+    uptilt_rest: "30-60%"
+
+  danger_zones:
+    upthrow_uair: "60-80% - Fox's kill confirm"
+    upsmash: "~80% - Fox kills with upsmash"
+    shine_spike: "Any % offstage"
+
+  puff_advantages:
+    - "Rest kills Fox extremely early (~25%)"
+    - "Crouch ducks under many Fox attacks"
+    - "Bair outranges most of Fox's options"
+    - "SDI out of drill -> rest his landing"
+    - "5 jumps make recovery very safe"
+
+  fox_advantages:
+    - "Upthrow uair is a kill confirm"
+    - "Lasers build damage safely"
+    - "Shine spikes Puff recovery"
+    - "Speed advantage in neutral"
+
+  defensive_tips:
+    - "SDI Fox's drill up and away"
+    - "DI behind Fox on upthrow to escape uair (see detailed guide below)"
+    - "SDI first hit of uair away to escape second hit"
+    - "Don't get grabbed above 60%"
+
+  # CRITICAL: How to escape Fox's upthrow-uair kill confirm
+  # Based on KirbyKaze's guide
+  escaping_upthrow_uair:
+    overview: "Fox's upthrow-uair kills Puff at 60-80%. Learning to escape is essential."
+    step_1:
+      action: "DI BEHIND Fox on the upthrow"
+      input: "Hold the direction Fox's back is facing"
+      note: "You CANNOT SDI throws - just hold the direction, don't mash"
+      why: "DI behind forces Fox to approach at an angle, making uair harder to land"
+    step_2:
+      action: "SDI AWAY when uair's first hit connects"
+      input: "Quarter-circle away from Fox during hitlag"
+      timing: "3 frames of hitlag - input immediately when hit"
+      goal: "Escape before second hit (the killing hit) connects"
+    common_mistakes:
+      - "DIing 'away' instead of specifically 'behind' Fox"
+      - "Trying to SDI the throw itself (impossible)"
+      - "Giving up after first uair hit - keep trying to SDI out"
+    practice:
+      - "Use 20XX or have a friend practice this repeatedly"
+      - "Master DI behind first, then add SDI"
+
+  offensive_tips:
+    - "Crouch under Fox's aerials -> rest"
+    - "Rising bair beats most approaches"
+    - "Upthrow rest at 60%+"
+    - "Uptilt rest at mid percent"
+    - "Wall of pain edgeguards"
+
+# =============================================================================
+# REACTION CONTEXT
+# =============================================================================
+reaction_context:
+  reactable:
+    - "Fox's approaches (dash dance timing)"
+    - "Whiffed moves (punish with rest)"
+    - "Recovery options (bair wall)"
+
+  read_required:
+    - "Crouch rest timing (predict their landing)"
+    - "Tech chase rest (predict tech option)"
+    - "SDI Fox drill (anticipate)"
+
+  automatic:
+    - "DI on all hits"
+    - "SDI on multi-hit moves"
+    - "Teching"
