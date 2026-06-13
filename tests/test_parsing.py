@@ -1,6 +1,7 @@
 """Tests for replay parsing."""
 
 import tempfile
+import os
 from pathlib import Path
 
 import pytest
@@ -62,18 +63,20 @@ class TestParseReplay:
 
 
 # Real replay tests - only run if we have peppi-py and real replays
-REAL_REPLAY_DIR = Path(r"C:\Users\mtoli\Documents\Slippi\2025-12")
+REAL_REPLAY_DIR_ENV = os.environ.get("MRC_TEST_REPLAY_DIR")
+REAL_REPLAY_DIR = Path(REAL_REPLAY_DIR_ENV) if REAL_REPLAY_DIR_ENV else None
 
 
 @pytest.mark.skipif(
-    not HAS_PEPPI or not REAL_REPLAY_DIR.exists(),
-    reason="Requires peppi-py and real replay files"
+    not HAS_PEPPI or REAL_REPLAY_DIR is None or not REAL_REPLAY_DIR.exists(),
+    reason="Requires peppi-py and MRC_TEST_REPLAY_DIR pointing at real replay files",
 )
 class TestRealReplayParsing:
     """Integration tests with real replay files."""
 
     def get_first_replay(self) -> Path:
         """Get the first replay file from the real replay directory."""
+        assert REAL_REPLAY_DIR is not None
         files = sorted(REAL_REPLAY_DIR.glob("*.slp"))
         if not files:
             pytest.skip("No replay files found")

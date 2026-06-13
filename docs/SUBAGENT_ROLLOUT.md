@@ -6,7 +6,7 @@ Owns `mra/analysis/`, `mra/parsing/`, and reporting commands. Goal: make the no-
 
 ## Agent B: Calculator Bridge
 
-Owns `mra/calculator/` and calculator tests. Goal: keep iKneeData integration optional, cached, and resilient to selector drift. Secondary goal: evaluate the native calculator from the legacy tool without changing defaults until parity is proven.
+Owns `mra/calculator/` and calculator tests. Goal: keep iKneeData integration optional, cached, and resilient to selector drift. Secondary goal: maintain the experimental native calculator without changing defaults until parity is proven.
 
 ## Agent C: Product/Public Surface
 

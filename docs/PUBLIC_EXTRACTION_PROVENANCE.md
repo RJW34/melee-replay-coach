@@ -8,6 +8,7 @@ This seed was generated locally from the cleaned audit checkout of `RJW34/melee-
 - Knowledge base: `knowledge/` from `RJW34/melee-replay-analyzer`
 - Tests: `tests/` from `RJW34/melee-replay-analyzer`
 - iKneeData calculator integration: already present under `mra/calculator/`
+- Experimental native calculator backend: selected source and tests from `RJW34/melee-analysis-tool`, kept non-default until parity is validated.
 
 ## Reference Sources Not Copied Wholesale
 

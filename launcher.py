@@ -1,4 +1,4 @@
-"""Launcher script for MRA executable.
+"""Launcher script for Melee Replay Coach executable.
 
 This script handles both CLI commands and starting the Streamlit GUI.
 - No args or 'gui': Start GUI
@@ -58,7 +58,7 @@ def run_cli():
 def run_gui():
     """Run the GUI (Streamlit) interface."""
     print("=" * 50)
-    print("  Melee Replay Analyzer")
+    print("  Melee Replay Coach")
     print("=" * 50)
     print()
 

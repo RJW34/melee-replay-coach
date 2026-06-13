@@ -9,4 +9,4 @@ If a secret is committed:
 3. If the repository may become public, rewrite history or publish from a fresh cleaned repository.
 4. Re-run `gitleaks detect --source . --redact=100 --no-banner` before changing visibility.
 
-Use `.env.example` for required configuration names with placeholder values only.
+Use `.env.example` for required environment configuration names when the project introduces environment variables; keep values as placeholders only.

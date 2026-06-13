@@ -19,8 +19,8 @@
 
 ## Mistakes by Type
 
-- **Missed Lcancel:** 23
-- **No Di:** 18
+- **Missed L-Cancel:** 23
+- **No DI:** 18
 - **Dropped Edgeguard:** 3
 
 ## Top Issues
@@ -34,9 +34,9 @@
 - Stick position: (0.0, 0.0)
 - Recommendation: DI left (away from opponent) in this situation
 - [0.8] **Dropped Edgeguard** @ 0:43.98 (Frame 2639)
-- Opponent recovered from: side_b
-- Opponent had: side_b (jumps/up-b)
-- Consider: Cover side_b option
+- Opponent recovered from: side special
+- Opponent had: side special available alongside jumps/up-b
+- Consider: Cover side special option
 
 ## Frames to Review
 

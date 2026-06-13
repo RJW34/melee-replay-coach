@@ -6,6 +6,7 @@ It uses peppi-py for fast parsing of replay files.
 
 import logging
 from pathlib import Path
+from os import PathLike
 from typing import Optional
 
 from mra.parsing.types import (
@@ -26,11 +27,11 @@ try:
     HAS_PEPPI = True
 except ImportError:
     HAS_PEPPI = False
-    logger.warning("peppi-py not installed. Using mock parser for development.")
+    logger.debug("peppi-py not installed. Mock parser will be used for local fixtures.")
 
 
 def parse_replay(
-    path: Path,
+    path: Path | str | PathLike[str],
     player_port: Optional[int] = None,
 ) -> ParsedGame:
     """Parse a .slp replay file and return structured game data.
@@ -47,6 +48,8 @@ def parse_replay(
         FileNotFoundError: If replay file doesn't exist
         ValueError: If replay file is invalid or corrupted
     """
+    path = Path(path)
+
     if not path.exists():
         raise FileNotFoundError(f"Replay file not found: {path}")
 

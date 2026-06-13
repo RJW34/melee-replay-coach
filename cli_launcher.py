@@ -1,4 +1,4 @@
-"""CLI launcher for MRA executable.
+"""CLI launcher for Melee Replay Coach executable.
 
 This provides command-line access to the analyzer without the GUI.
 """

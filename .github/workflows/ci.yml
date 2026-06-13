@@ -26,8 +26,11 @@ jobs:
       - name: Compile source
         run: python -m compileall -q mra tests
 
+      - name: Collect tests
+        run: python -m pytest --collect-only -q -p no:cacheprovider
+
       - name: Run no-browser smoke tests
-        run: python -m pytest tests/test_config.py tests/calculator/test_models.py tests/test_cli_public_surface.py -q
+        run: python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_native.py tests/test_cli_public_surface.py -q
 
       - name: High-confidence secret pattern check
         shell: python

@@ -882,14 +882,25 @@ def calc():
 @calc.command()
 def status():
     """Check if calculator module is available."""
-    from mra.calculator import get_calculator
+    from mra.calculator import BrowserCalculator, NativeCalculator, get_calculator
 
     calculator = get_calculator()
     if calculator.is_available():
-        console.print("[green][OK] Calculator module is installed and available[/green]")
-    else:
-        console.print("[red][X] Calculator module not available[/red]")
-        console.print("  Install browser support with: playwright install chromium")
+        console.print("[green][OK] Active calculator backend is initialized[/green]")
+        return
+
+    if isinstance(calculator, NativeCalculator):
+        console.print("[green][OK] Native calculator backend is available[/green]")
+        return
+
+    browser = BrowserCalculator()
+    if browser.can_be_used():
+        console.print("[green][OK] Browser calculator dependencies are installed[/green]")
+        console.print("[dim]Browser starts lazily when calculator-enhanced analysis runs.[/dim]")
+        return
+
+    console.print("[red][X] Browser calculator dependencies are not available[/red]")
+    console.print("  Install browser support with: playwright install chromium")
 
 
 @calc.command()
@@ -1149,9 +1160,9 @@ def scout(
 
     \b
     Examples:
-        mra scout fox marth battlefield
-        mra scout falcon sheik yoshis_story --format markdown
-        mra scout falco fox fd -o report.md
+        mrc scout fox marth battlefield
+        mrc scout falcon sheik yoshis_story --format markdown
+        mrc scout falco fox fd -o report.md
 
     \b
     Common stage names:
@@ -1381,7 +1392,7 @@ def session_analyze(
 
     if not replays:
         console.print("[red]Error: No replay files provided[/red]")
-        console.print("[dim]Usage: mra session analyze game1.slp game2.slp game3.slp[/dim]")
+        console.print("[dim]Usage: mrc session analyze game1.slp game2.slp game3.slp[/dim]")
         return
 
     console.print(f"[blue]Analyzing session:[/blue] {len(replays)} games")

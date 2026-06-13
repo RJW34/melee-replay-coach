@@ -109,11 +109,13 @@ The legacy `mra` console command remains available as a compatibility alias whil
 ### Python API
 
 ```python
+from pathlib import Path
+
 from mra.analysis import AnalysisEngine, analyze_game
 from mra.parsing import parse_replay
 
 # Basic analysis
-game = parse_replay("game.slp")
+game = parse_replay(Path("game.slp"))
 result = AnalysisEngine().analyze(game)
 
 # With calculator enhancement
@@ -139,13 +141,14 @@ from mra.calculator import BrowserCalculator, CalculatorQuery, Character, Stage
 
 async with BrowserCalculator() as calc:
     # Basic knockback query
-    result = await calc.query(CalculatorQuery(
+    query = CalculatorQuery(
         attacker=Character.FOX,
         victim=Character.MARTH,
         move="usmash",
         percent=68,
         stage=Stage.BATTLEFIELD,
-    ))
+    )
+    result = await calc.query(query)
     print(f"Kills: {result.kills}, KB: {result.knockback_units}")
 
     # Find kill percent
@@ -155,7 +158,7 @@ async with BrowserCalculator() as calc:
         move="usmash",
         stage=Stage.BATTLEFIELD,
     )
-    print(f"Fox usmash kills Fox at {kill_pct}%")
+    print(f"Fox usmash kills Fox at {kill_pct.kill_percent_no_di}%")
 
     # Get optimal DI angle
     optimal = await calc.get_optimal_di(
@@ -219,7 +222,7 @@ YAML configuration files in `/knowledge`:
 ```bash
 # Public-release smoke tests
 python -m compileall -q mra tests
-python -m pytest tests/test_config.py tests/calculator/test_models.py tests/test_cli_public_surface.py -q
+python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_native.py tests/test_cli_public_surface.py -q
 
 # Broader no-browser tests
 python -m pytest -m "not integration and not replay"

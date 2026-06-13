@@ -178,7 +178,7 @@ templates:
      feedback_template: "my_new_mistake"
    ```
 3. Add template to `templates/feedback.yaml`
-4. Run `mra validate` to check syntax
+4. Run `mrc validate` to check syntax
 
 ## Severity Guidelines
 
@@ -191,13 +191,13 @@ templates:
 
 ## Validation
 
-Run `mra validate` to check all YAML files for:
+Run `mrc validate` to check all YAML files for:
 - Syntax errors
 - Missing required fields
 - Invalid references
 - Schema compliance
 
 ```bash
-mra validate
-mra validate -k ./custom-knowledge
+mrc validate
+mrc validate -k ./custom-knowledge
 ```
