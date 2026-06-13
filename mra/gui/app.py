@@ -6,7 +6,7 @@ from mra.gui.state import get_state
 
 # Page configuration
 st.set_page_config(
-    page_title="Melee Replay Analyzer",
+    page_title="Melee Replay Coach",
     page_icon="🎮",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -43,8 +43,8 @@ def main():
     get_state()
 
     # Sidebar navigation
-    st.sidebar.title("🎮 MRA")
-    st.sidebar.markdown("Melee Replay Analyzer")
+    st.sidebar.title("Melee Replay Coach")
+    st.sidebar.markdown("Replay analysis and coaching feedback")
 
     page = st.sidebar.radio(
         "Navigation",
@@ -65,8 +65,8 @@ def main():
     # Footer
     st.sidebar.markdown("---")
     st.sidebar.markdown(
-        "Built with [MRA](https://github.com/melee-replay-analyzer) • "
-        "[Report Issue](https://github.com/melee-replay-analyzer/issues)"
+        "Built with [Melee Replay Coach](https://github.com/RJW34/melee-replay-coach) • "
+        "[Report Issue](https://github.com/RJW34/melee-replay-coach/issues)"
     )
 
 

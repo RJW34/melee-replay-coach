@@ -246,10 +246,10 @@ class MatchupDatabaseGenerator:
 **CLI Integration:**
 ```bash
 # Pre-generate matchup data
-mra calc warmup fox marth --all-stages
+mrc calc warmup fox marth --all-stages
 
 # Analysis uses pre-computed data (instant)
-mra analyze game.slp --calc-enhanced  # No browser needed!
+mrc analyze game.slp --calc-enhanced  # No browser needed!
 ```
 
 ---

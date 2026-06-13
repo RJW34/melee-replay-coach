@@ -1,1 +1,1 @@
-"""Tests for Melee Replay Analyzer."""
+"""Tests for Melee Replay Coach."""

@@ -36,19 +36,19 @@ A complete Super Smash Bros. Melee replay analysis tool that parses .slp files, 
 
 ### Requirements
 - Python 3.10+
-- Chromium browser (for calculator)
+- Chromium browser for iKneeData calculator integration only
 
 ### Basic Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/RJW34/melee-replay-analyzer.git
-cd melee-replay-analyzer
+git clone https://github.com/RJW34/melee-replay-coach.git
+cd melee-replay-coach
 
 # Install with all features
 pip install -e ".[all]"
 
-# Install browser for calculator
+# Install browser support for calculator-enhanced analysis
 playwright install chromium
 ```
 
@@ -56,7 +56,6 @@ playwright install chromium
 
 ```bash
 pip install -e .
-playwright install chromium
 ```
 
 ### Optional Dependencies
@@ -81,29 +80,31 @@ pip install -e ".[dev]"
 
 ```bash
 # Basic analysis
-mra analyze game.slp
+mrc analyze game.slp
 
 # With calculator-enhanced DI grading
-mra analyze game.slp --calculator
+mrc analyze game.slp --calc-enhanced
 
 # With AI divergence analysis
-mra analyze game.slp --ai
+mrc analyze game.slp --ai
 
 # JSON export
-mra analyze game.slp -f json -o analysis.json
+mrc analyze game.slp -f json -o analysis.json
 
 # Markdown report
-mra analyze game.slp -f markdown -o report.md
+mrc analyze game.slp -f markdown -o report.md
 
 # Frame timestamps for review
-mra analyze game.slp -f timestamps -o moments.txt
+mrc analyze game.slp -f timestamps -o moments.txt
 
 # Launch GUI
-mra gui
+mrc gui
 
 # Validate knowledge base
-mra validate
+mrc validate
 ```
+
+The legacy `mra` console command remains available as a compatibility alias while the Python package namespace is still `mra`.
 
 ### Python API
 
@@ -216,14 +217,15 @@ YAML configuration files in `/knowledge`:
 ### Running Tests
 
 ```bash
-# All unit tests (fast)
-pytest
+# Public-release smoke tests
+python -m compileall -q mra tests
+python -m pytest tests/test_config.py tests/calculator/test_models.py tests/test_cli_public_surface.py -q
 
-# Specific test file
-pytest tests/test_mistakes.py -v
+# Broader no-browser tests
+python -m pytest -m "not integration and not replay"
 
 # Integration tests (require browser)
-pytest -m integration
+python -m pytest -m integration
 
 # With coverage
 pytest --cov=mra --cov-report=html
@@ -241,6 +243,10 @@ mypy mra/
 ruff check mra/
 ruff format mra/
 ```
+
+## Public Examples
+
+Sanitized report examples live under `examples/reports/`. They are markdown outputs only; no replay files, private notes, browser caches, or local analysis databases are included.
 
 ## Project Structure
 

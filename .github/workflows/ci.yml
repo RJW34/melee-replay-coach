@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    name: Python smoke
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Compile source
+        run: python -m compileall -q mra tests
+
+      - name: Run no-browser smoke tests
+        run: python -m pytest tests/test_config.py tests/calculator/test_models.py tests/test_cli_public_surface.py -q
+
+      - name: High-confidence secret pattern check
+        shell: python
+        run: |
+          import pathlib
+          import re
+          import sys
+
+          patterns = [
+              re.compile(r"(?i)(api[_-]?key|secret|token|password|passwd|private[_-]?key)\s*[:=]\s*[\"']?[^\"'\s]{12,}"),
+              re.compile(r"ghp_[A-Za-z0-9_]{20,}"),
+              re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
+              re.compile(r"xox[baprs]-[A-Za-z0-9-]{20,}"),
+          ]
+          ignored_dirs = {".git", ".pytest_cache", "__pycache__"}
+          findings = []
+          for path in pathlib.Path(".").rglob("*"):
+              if not path.is_file() or any(part in ignored_dirs for part in path.parts):
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for line_number, line in enumerate(text.splitlines(), 1):
+                  if any(pattern.search(line) for pattern in patterns):
+                      findings.append(f"{path}:{line_number}")
+          if findings:
+              print("High-confidence secret-shaped strings found:")
+              print("\n".join(findings))
+              sys.exit(1)

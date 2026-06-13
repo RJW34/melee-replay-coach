@@ -11,6 +11,7 @@ Use this checklist before creating or pushing a public `melee-replay-coach` repo
 - Confirm no replay files, private notes, browser caches, `.mra/` databases, packaged release bundles, or generated analysis dumps are present.
 - Confirm README, CLI help, and package metadata use the public product name consistently.
 - Confirm `mra` remains an intentional compatibility namespace.
+- Confirm `.github/workflows/ci.yml` still runs a no-browser compile/test/secret-pattern smoke check.
 
 ## Required Before Native Calculator Default
 

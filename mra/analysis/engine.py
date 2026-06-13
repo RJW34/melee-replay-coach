@@ -407,7 +407,7 @@ class AnalysisEngine:
                     # Log warning but continue - will use static data
                     logger.warning(
                         "Calculator enhancement requested but calculator unavailable. "
-                        "Install with: pip install melee-replay-analyzer[calculator]"
+                        "Install browser support with: playwright install chromium"
                     )
 
         # Create detector registry with calculator if available

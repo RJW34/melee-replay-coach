@@ -62,7 +62,7 @@ def render_settings_page():
     st.subheader("About")
 
     st.markdown("""
-    **Melee Replay Analyzer (MRA)** analyzes Super Smash Bros. Melee replay files
+    **Melee Replay Coach** analyzes Super Smash Bros. Melee replay files
     and provides actionable coaching feedback.
 
     **Features:**

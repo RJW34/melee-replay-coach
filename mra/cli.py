@@ -1,4 +1,4 @@
-"""CLI entry point for Melee Replay Analyzer."""
+"""CLI entry point for Melee Replay Coach."""
 
 import sys
 from datetime import datetime
@@ -416,7 +416,7 @@ def print_analysis_summary(result: AnalysisResult) -> None:
 
 
 @click.group()
-@click.version_option(version=__version__, prog_name="mra")
+@click.version_option(version=__version__, prog_name="mrc")
 @click.option(
     "--config",
     "-c",
@@ -426,7 +426,7 @@ def print_analysis_summary(result: AnalysisResult) -> None:
 @click.option("--verbose", "-v", is_flag=True, help="Enable verbose output")
 @click.pass_context
 def main(ctx: click.Context, config: Optional[Path], verbose: bool) -> None:
-    """Melee Replay Analyzer - Turn replay data into coaching insights."""
+    """Melee Replay Coach - turn replay data into coaching insights."""
     ctx.ensure_object(dict)
     ctx.obj["verbose"] = verbose
     ctx.obj["config"] = load_config(config) if config else Config()
@@ -778,7 +778,7 @@ def gui() -> None:
         console.print("[red]GUI app not found. Please ensure mra/gui/app.py exists.[/red]")
         sys.exit(1)
 
-    console.print("[blue]Launching MRA GUI...[/blue]")
+    console.print("[blue]Launching Melee Replay Coach GUI...[/blue]")
     console.print("[dim]Press Ctrl+C to stop the server[/dim]")
 
     try:
@@ -874,7 +874,7 @@ def test_detector(detector_name: str, replay: Path, knowledge_dir: Optional[Path
 def calc():
     """Calculator tools for knockback and kill percent lookups.
 
-    Requires: pip install melee-replay-analyzer[calculator]
+    Browser-backed lookups require: playwright install chromium
     """
     pass
 
@@ -889,7 +889,7 @@ def status():
         console.print("[green][OK] Calculator module is installed and available[/green]")
     else:
         console.print("[red][X] Calculator module not available[/red]")
-        console.print("  Install with: pip install melee-replay-analyzer[calculator]")
+        console.print("  Install browser support with: playwright install chromium")
 
 
 @calc.command()
@@ -934,9 +934,9 @@ def warmup(
 
     \b
     Examples:
-        mra calc warmup                           # All top tier matchups
-        mra calc warmup -c fox,falco -s bf,fd     # Specific chars/stages
-        mra calc warmup -m fox_vs_marth           # Single matchup only
+        mrc calc warmup                           # All top tier matchups
+        mrc calc warmup -c fox,falco -s bf,fd     # Specific chars/stages
+        mrc calc warmup -m fox_vs_marth           # Single matchup only
     """
     import asyncio
     from mra.calculator import BrowserCalculator
@@ -1103,7 +1103,7 @@ def list_matchups(data_dir: Optional[Path]) -> None:
 
     if not matchups:
         console.print("[dim]No pre-computed matchups found[/dim]")
-        console.print("[dim]Run 'mra calc warmup' to generate matchup data[/dim]")
+        console.print("[dim]Run 'mrc calc warmup' to generate matchup data[/dim]")
         return
 
     console.print(f"[bold]Available Matchups:[/bold] {len(matchups)}")
@@ -1205,7 +1205,7 @@ def scout(
     calculator = get_calculator()
     if not calculator.is_available():
         console.print("[yellow]Warning: Calculator not available. Report will be empty.[/yellow]")
-        console.print("[dim]Install with: pip install melee-replay-analyzer[calculator][/dim]")
+        console.print("[dim]Install browser support with: playwright install chromium[/dim]")
 
     # Generate report with progress bar
     generator = ScoutingReportGenerator(calculator=calculator)

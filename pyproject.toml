@@ -10,9 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [
-    { name = "MRA Team" }
+    { name = "Melee Replay Coach Maintainers" }
 ]
-keywords = ["melee", "smash", "slippi", "replay", "analysis"]
+keywords = ["melee", "smash", "slippi", "replay", "analysis", "coaching"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
