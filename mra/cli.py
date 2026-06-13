@@ -505,7 +505,18 @@ def main(ctx: click.Context, config: Optional[Path], verbose: bool) -> None:
 @click.option(
     "--calc-enhanced",
     is_flag=True,
-    help="Use iKneeData calculator for precise kill% and DI analysis",
+    help="Use a calculator backend for precise kill% and DI analysis",
+)
+@click.option(
+    "--calculator-backend",
+    type=click.Choice(["browser", "native", "stub"]),
+    default=None,
+    help="Calculator backend for --calc-enhanced (default: config or browser)",
+)
+@click.option(
+    "--native-pal-version",
+    is_flag=True,
+    help="Use PAL weights with the experimental native calculator backend",
 )
 @click.pass_context
 def analyze(
@@ -523,6 +534,8 @@ def analyze(
     save: bool,
     tag: Optional[str],
     calc_enhanced: bool,
+    calculator_backend: Optional[str],
+    native_pal_version: bool,
 ) -> None:
     """Analyze a .slp replay file and generate coaching feedback."""
     verbose = ctx.obj["verbose"]
@@ -533,6 +546,9 @@ def analyze(
         console.print(f"[blue]Character:[/blue] {character}")
         if matchup:
             console.print(f"[blue]Matchup:[/blue] vs {matchup}")
+
+    selected_calculator_backend = calculator_backend or config.calculator.backend
+    selected_native_pal = native_pal_version or config.calculator.native_pal_version
 
     # Parse replay
     try:
@@ -560,6 +576,8 @@ def analyze(
             knowledge_base=kb,
             enable_ai_analysis=ai,
             calculator_enhanced=calc_enhanced,
+            calculator_backend=selected_calculator_backend,
+            native_pal_version=selected_native_pal,
         )
         result = engine.analyze(game_data)
     except Exception as e:
@@ -880,17 +898,31 @@ def calc():
 
 
 @calc.command()
-def status():
+@click.option(
+    "--backend",
+    type=click.Choice(["browser", "native", "stub"]),
+    default="browser",
+    help="Backend to check (default: browser)",
+)
+@click.option(
+    "--native-pal-version",
+    is_flag=True,
+    help="Use PAL weights when checking the native backend",
+)
+def status(backend: str, native_pal_version: bool):
     """Check if calculator module is available."""
-    from mra.calculator import BrowserCalculator, NativeCalculator, get_calculator
+    from mra.calculator import BrowserCalculator, NativeCalculator, StubCalculator, create_calculator_backend
 
-    calculator = get_calculator()
+    calculator = create_calculator_backend(backend, pal_version=native_pal_version)
     if calculator.is_available():
-        console.print("[green][OK] Active calculator backend is initialized[/green]")
+        console.print(f"[green][OK] {backend} calculator backend is initialized[/green]")
         return
 
     if isinstance(calculator, NativeCalculator):
         console.print("[green][OK] Native calculator backend is available[/green]")
+        return
+    if isinstance(calculator, StubCalculator):
+        console.print("[yellow][OK] Stub calculator backend selected; enhancement is disabled[/yellow]")
         return
 
     browser = BrowserCalculator()

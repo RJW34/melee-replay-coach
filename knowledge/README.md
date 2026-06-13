@@ -2,6 +2,8 @@
 
 This directory contains YAML configuration files that control MRA's analysis behavior. Edit these files to customize detection rules, add character data, and modify feedback messages.
 
+Public example player profiles should use placeholder connect codes unless the code owner has explicitly approved publication.
+
 ## Directory Structure
 
 ```

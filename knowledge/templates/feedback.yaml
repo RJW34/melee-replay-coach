@@ -93,47 +93,32 @@ templates:
   # ============================================================================
 
   # Kill confirm feedback
-  kill_confirm_missed:
-    severity: high
-    template: |
-      **Missed Kill Confirm** @ {timestamp}
-      Move: {move} kills {victim} at {kill_percent}% on {stage}
-      Opponent was at: {actual_percent}%
-      Frame: {frame}
-    calculator_required: true
+  kill_confirm_missed: |
+    **Missed Kill Confirm** @ {timestamp}
+    Move: {move} kills {victim} at {kill_percent}% on {stage}
+    Opponent was at: {actual_percent}%
+    Frame: {frame}
 
-  kill_confirm_missed_fallback:
-    severity: high
-    template: |
-      **Possible Missed Kill** @ {timestamp}
-      Opponent at high percent ({actual_percent}%) - consider kill options
-      Frame: {frame}
-    calculator_required: false
+  kill_confirm_missed_fallback: |
+    **Possible Missed Kill** @ {timestamp}
+    Opponent at high percent ({actual_percent}%) - consider kill options
+    Frame: {frame}
 
   # DI feedback
-  bad_di_death:
-    severity: high
-    template: |
-      **Suboptimal DI** @ {timestamp}
-      Died to {move} at {death_percent}%
-      Optimal DI: {optimal_angle}° → survive until {survival_percent}%
-      Your DI: {actual_angle}° (Grade: {di_grade})
-      Cost: {percent_diff}% survivability
-    calculator_required: true
+  bad_di_death: |
+    **Suboptimal DI** @ {timestamp}
+    Died to {move} at {death_percent}%
+    Optimal DI: {optimal_angle} deg -> survive until {survival_percent}%
+    Your DI: {actual_angle} deg (Grade: {di_grade})
+    Cost: {percent_diff}% survivability
 
-  bad_di_death_fallback:
-    severity: medium
-    template: |
-      **Check Your DI** @ {timestamp}
-      Died to {move} at {death_percent}%
-      DI Grade: {di_grade} (estimated)
-      Tip: DI perpendicular to launch angle for survival
-    calculator_required: false
+  bad_di_death_fallback: |
+    **Check Your DI** @ {timestamp}
+    Died to {move} at {death_percent}%
+    DI Grade: {di_grade} (estimated)
+    Tip: DI perpendicular to launch angle for survival
 
-  di_saved_stock:
-    severity: info
-    template: |
-      **Good DI** @ {timestamp}
-      Survived {move} at {percent}%
-      DI Grade: {di_grade}
-    calculator_required: false
+  di_saved_stock: |
+    **Good DI** @ {timestamp}
+    Survived {move} at {percent}%
+    DI Grade: {di_grade}

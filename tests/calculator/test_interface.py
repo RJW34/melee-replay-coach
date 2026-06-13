@@ -1,12 +1,14 @@
 """Tests for calculator interface and stub implementation."""
 import pytest
 from mra.calculator import (
-    get_calculator,
     CalculatorInterface,
-    StubCalculator,
     CalculatorQuery,
     Character,
+    NativeCalculator,
     Stage,
+    StubCalculator,
+    create_calculator_backend,
+    get_calculator,
 )
 
 
@@ -84,3 +86,29 @@ class TestGetCalculator:
         assert isinstance(calc, CalculatorInterface)
         assert isinstance(calc, StubCalculator)
         assert calc.is_available() is False
+
+
+class TestCalculatorFactory:
+    """Test explicit calculator backend selection."""
+
+    def test_create_stub_backend(self):
+        calc = create_calculator_backend("stub")
+
+        assert isinstance(calc, StubCalculator)
+        assert calc.can_be_used() is False
+
+    def test_create_native_backend(self):
+        calc = create_calculator_backend("native")
+
+        assert isinstance(calc, NativeCalculator)
+        assert calc.can_be_used() is True
+
+    def test_create_native_backend_with_pal_flag(self):
+        calc = create_calculator_backend("native", pal_version=True)
+
+        assert isinstance(calc, NativeCalculator)
+        assert calc.can_be_used() is True
+
+    def test_unknown_backend_raises(self):
+        with pytest.raises(ValueError, match="Unsupported calculator backend"):
+            create_calculator_backend("ikneedata-local-copy")

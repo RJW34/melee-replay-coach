@@ -19,6 +19,7 @@ from .interface import (
     get_calculator,
     set_calculator,
 )
+from .factory import CalculatorBackend, create_calculator_backend
 from .browser import BrowserCalculator
 from .native import NativeCalculator, create_native_calculator
 from .mappings import to_display_name, from_display_name
@@ -43,6 +44,8 @@ __all__ = [
     "StubCalculator",
     "get_calculator",
     "set_calculator",
+    "CalculatorBackend",
+    "create_calculator_backend",
     # Implementation
     "BrowserCalculator",
     "NativeCalculator",

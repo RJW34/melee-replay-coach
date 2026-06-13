@@ -2,7 +2,7 @@
 
 import logging
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 import yaml
 from pydantic import BaseModel, Field
@@ -32,6 +32,13 @@ class OutputConfig(BaseModel):
     include_frame_numbers: bool = True
 
 
+class CalculatorConfig(BaseModel):
+    """Calculator backend configuration."""
+
+    backend: Literal["browser", "native", "stub"] = "browser"
+    native_pal_version: bool = False
+
+
 class Config(BaseModel):
     """Main configuration model."""
 
@@ -39,6 +46,7 @@ class Config(BaseModel):
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
     analysis: AnalysisConfig = Field(default_factory=AnalysisConfig)
     output: OutputConfig = Field(default_factory=OutputConfig)
+    calculator: CalculatorConfig = Field(default_factory=CalculatorConfig)
 
 
 def load_config(path: Optional[Path] = None) -> Config:

@@ -18,8 +18,8 @@
   - `mra/calculator/simulator/character_data.py`
   - `mra/calculator/simulator/move_data.py`
   - `tests/calculator/test_native.py`
-- Add a backend factory and CLI/config switch before enabling `native|browser` selection.
-- Keep native calculator experimental until known values are validated against iKneeData.
+- Backend factory and CLI/config switch now exist for `stub|browser|native` selection.
+- Keep native calculator experimental and non-default until known values are validated against iKneeData.
 - Do not copy generated `release/` artifacts back into this seed.
 
 ## P2: Calculator Bridge Hardening

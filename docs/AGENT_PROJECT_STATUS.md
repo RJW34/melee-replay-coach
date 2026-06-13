@@ -32,7 +32,7 @@ The README describes the project as a Super Smash Bros. Melee replay coaching to
 - Current-tree high-confidence audit findings before remediation: `0`.
 - Git history findings from original audit: `0`.
 - Fresh seed initial commit: `00293b0`.
-- Latest seed commit at last verification: `27c125a`.
+- Latest verified seed state is tracked in the audit manifest/report for the exact commit hash.
 - Cleanup is local only unless a human explicitly approves a push.
 
 ## Raw Audit Blockers
@@ -46,7 +46,7 @@ The README describes the project as a Super Smash Bros. Melee replay coaching to
 ## Suggested Next Work
 
 - Keep GitHub Actions smoke tests aligned with the public-release checklist.
-- Resolve or triage 5 TODO/FIXME/WIP-style markers found by git grep.
+- Keep the experimental native calculator backend opt-in until parity is validated against trusted known values.
 
 ## Completion Checklist
 

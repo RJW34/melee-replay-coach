@@ -16,7 +16,7 @@ for report generation.
 import logging
 from dataclasses import dataclass, field
 
-from mra.calculator import BrowserCalculator, CalculatorInterface, get_calculator
+from mra.calculator import CalculatorInterface, create_calculator_backend, get_calculator
 from mra.calculator.models import Character as CalcCharacter
 from mra.calculator.models import Stage as CalcStage
 
@@ -368,6 +368,8 @@ class AnalysisEngine:
         ai_model: BaseModel | None = None,
         enable_ai_analysis: bool = False,
         calculator_enhanced: bool = False,
+        calculator_backend: str = "browser",
+        native_pal_version: bool = False,
         player_character: str | None = None,
         opponent_character: str | None = None,
         stage: str | None = None,
@@ -380,6 +382,8 @@ class AnalysisEngine:
             ai_model: AI model for divergence analysis (uses MockModel if not provided)
             enable_ai_analysis: Whether to run AI divergence analysis
             calculator_enhanced: Whether to use iKneeData calculator for precise analysis
+            calculator_backend: Backend to use when calculator_enhanced is enabled
+            native_pal_version: Use PAL weights for the experimental native backend
             player_character: Player character for calculator queries
                 (auto-detected if not provided)
             opponent_character: Opponent character for calculator queries
@@ -396,8 +400,10 @@ class AnalysisEngine:
         self._stage = stage
 
         if calculator_enhanced:
-            # Create a BrowserCalculator directly for calculator-enhanced analysis
-            self._calculator = BrowserCalculator()
+            self._calculator = create_calculator_backend(
+                calculator_backend,
+                pal_version=native_pal_version,
+            )
             # Use can_be_used() to check if playwright is installed (browser not running yet)
             if not self._calculator.can_be_used():
                 # Fall back to get_calculator() in case a custom one was set
@@ -407,7 +413,8 @@ class AnalysisEngine:
                     # Log warning but continue - will use static data
                     logger.warning(
                         "Calculator enhancement requested but calculator unavailable. "
-                        "Install browser support with: playwright install chromium"
+                        "Install browser support with: playwright install chromium, "
+                        "or select the experimental native backend."
                     )
 
         # Create detector registry with calculator if available
@@ -1434,6 +1441,8 @@ def analyze_game(
     enable_ai_analysis: bool = False,
     ai_model: BaseModel | None = None,
     calculator_enhanced: bool = False,
+    calculator_backend: str = "browser",
+    native_pal_version: bool = False,
     player_character: str | None = None,
     opponent_character: str | None = None,
     stage: str | None = None,
@@ -1446,6 +1455,8 @@ def analyze_game(
         enable_ai_analysis: Whether to run AI divergence analysis
         ai_model: AI model for predictions (uses MockModel if not provided)
         calculator_enhanced: Whether to use iKneeData calculator for precise analysis
+        calculator_backend: Backend to use when calculator_enhanced is enabled
+        native_pal_version: Use PAL weights for the experimental native backend
         player_character: Player character for calculator queries
         opponent_character: Opponent character for calculator queries
         stage: Stage for calculator queries
@@ -1458,6 +1469,8 @@ def analyze_game(
         enable_ai_analysis=enable_ai_analysis,
         ai_model=ai_model,
         calculator_enhanced=calculator_enhanced,
+        calculator_backend=calculator_backend,
+        native_pal_version=native_pal_version,
         player_character=player_character,
         opponent_character=opponent_character,
         stage=stage,

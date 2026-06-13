@@ -14,7 +14,7 @@ from mra.analysis.mistakes import (
     create_default_registry,
 )
 from mra.analysis.situations import Situation
-from mra.calculator import BrowserCalculator, CalculatorQuery, Character, Stage
+from mra.calculator import BrowserCalculator, CalculatorQuery, Character, NativeCalculator, Stage
 from mra.calculator.interface import StubCalculator
 from mra.calculator.models import grade_di
 from mra.parsing.action_states import ActionState
@@ -250,6 +250,16 @@ class TestAnalysisEngineCalculator:
         engine = AnalysisEngine(calculator_enhanced=True)
         # Calculator should be set (but may not be available if stub)
         assert engine.calculator_enhanced is True
+
+    def test_engine_with_explicit_native_calculator_backend(self):
+        """Test calculator-enhanced analysis can opt into native backend."""
+        engine = AnalysisEngine(
+            calculator_enhanced=True,
+            calculator_backend="native",
+        )
+
+        assert engine.calculator_enhanced is True
+        assert isinstance(engine.calculator, NativeCalculator)
 
     def test_engine_with_character_params(self):
         """Test engine accepts character/stage parameters."""

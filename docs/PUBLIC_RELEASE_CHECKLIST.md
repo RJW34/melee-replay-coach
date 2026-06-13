@@ -16,7 +16,7 @@ Use this checklist before creating or pushing a public `melee-replay-coach` repo
 ## Required Before Native Calculator Default
 
 - Confirm `get_calculator()` still returns the stub/default behavior until backend selection is explicit.
-- Add backend switch for `native|browser`.
+- Confirm backend switch coverage for `stub|browser|native` remains in CLI/config tests.
 - Validate native constants and known values against iKneeData or another trusted source.
 - Add tests for backend factory selection and fallback behavior.
 - Keep browser integration marked as integration-only.

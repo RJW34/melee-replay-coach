@@ -85,6 +85,9 @@ mrc analyze game.slp
 # With calculator-enhanced DI grading
 mrc analyze game.slp --calc-enhanced
 
+# With experimental offline native calculator backend
+mrc analyze game.slp --calc-enhanced --calculator-backend native
+
 # With AI divergence analysis
 mrc analyze game.slp --ai
 
@@ -102,6 +105,10 @@ mrc gui
 
 # Validate knowledge base
 mrc validate
+
+# Check calculator backend availability
+mrc calc status --backend browser
+mrc calc status --backend native
 ```
 
 The legacy `mra` console command remains available as a compatibility alias while the Python package namespace is still `mra`.
@@ -207,6 +214,16 @@ Mistakes are scored 0.0-1.0:
 ### Cache Location
 Calculator results are cached in `.mra/calc_cache.db` in the project directory.
 
+### Calculator Backend Selection
+
+`--calc-enhanced` uses the browser-backed iKneeData integration by default. The experimental native backend is available for offline development and no-browser smoke tests, but it remains opt-in until parity is validated against trusted known values.
+
+```yaml
+calculator:
+  backend: browser  # browser, native, or stub
+  native_pal_version: false
+```
+
 ### Knowledge Base
 YAML configuration files in `/knowledge`:
 - `characters/<char>/frame_data.yaml` - Move properties
@@ -222,7 +239,7 @@ YAML configuration files in `/knowledge`:
 ```bash
 # Public-release smoke tests
 python -m compileall -q mra tests
-python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_native.py tests/test_cli_public_surface.py -q
+python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_interface.py tests/calculator/test_native.py tests/test_cli_public_surface.py tests/test_calculator_integration.py::TestAnalysisEngineCalculator -q
 
 # Broader no-browser tests
 python -m pytest -m "not integration and not replay"
@@ -259,7 +276,7 @@ mra/
 ├── config.py               # Configuration
 ├── parsing/                # .slp parsing (peppi-py)
 ├── analysis/               # Mistake detectors, situation classifier
-├── calculator/             # iKneeData browser automation
+├── calculator/             # iKneeData browser automation and experimental native backend
 ├── knowledge/              # YAML loading/schemas
 ├── reporting/              # JSON/Markdown generation
 └── gui/                    # Streamlit app

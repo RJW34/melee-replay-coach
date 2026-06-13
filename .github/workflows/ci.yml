@@ -30,7 +30,7 @@ jobs:
         run: python -m pytest --collect-only -q -p no:cacheprovider
 
       - name: Run no-browser smoke tests
-        run: python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_native.py tests/test_cli_public_surface.py -q
+        run: python -m pytest tests/test_config.py tests/calculator/test_models.py tests/calculator/test_interface.py tests/calculator/test_native.py tests/test_cli_public_surface.py tests/test_calculator_integration.py::TestAnalysisEngineCalculator -q
 
       - name: High-confidence secret pattern check
         shell: python
