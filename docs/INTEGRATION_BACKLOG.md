@@ -11,6 +11,13 @@
 
 - Review `RJW34/melee-analysis-tool/analysis_game1_battlefield.md` and `analysis_game2_yoshis.md` for example report fixtures.
 - Review legacy `PRD.md` and `TASK.md` for product requirements worth preserving.
+- Review native calculator source from `RJW34/melee-analysis-tool`:
+  - `mra/calculator/native.py`
+  - `mra/calculator/simulator/formulas.py`
+  - `mra/calculator/simulator/character_data.py`
+  - `mra/calculator/simulator/move_data.py`
+- Add a backend factory and CLI/config switch before enabling `native|browser` selection.
+- Keep native calculator experimental until known values are validated against iKneeData.
 - Do not copy generated `release/` artifacts back into this seed.
 
 ## P2: Calculator Bridge Hardening
@@ -24,3 +31,9 @@
 - Run secret scans and tests.
 - Create the fresh GitHub repo only after final naming approval.
 - Push this seed, not the contaminated predecessor history.
+
+## P4: Experimental Practice Mode
+
+- Review practice-mode modules from `RJW34/melee-analysis-tool` only after the main analyzer/calculator surface is stable.
+- Keep Dolphin bridge assumptions documented and disabled by default.
+- Add tests for scenario generation/evaluation before exposing a public CLI command.
