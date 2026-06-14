@@ -23,6 +23,10 @@
 - Native calculator now has no-browser broad known-value range coverage mirrored
   from the iKneeData reference tests. Keep it experimental and non-default until
   exact browser/native parity is validated against trusted known values.
+- Before wiring `MeleeComboVideoMaker`, add a versioned public combo-window export
+  contract that maps public analyzer output into MCVM's non-live
+  `HighlightWindow` / `plan-fixture` shape without private replays or capture
+  artifacts.
 - Do not copy generated `release/` artifacts back into this seed.
 
 ## P2: Calculator Bridge Hardening

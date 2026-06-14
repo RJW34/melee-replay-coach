@@ -21,7 +21,7 @@ Future agents may use these inputs after reviewing provenance and tests:
 - Reviewed analyzer logic from `RJW34/melee-replay-analyzer`.
 - Selected non-generated docs, tests, calculator, scouting, frame utility, or practice-mode design notes from `RJW34/melee-analysis-tool`.
 - Known-value tests and attribution notes from `RJW34/ikneedatacalculator`, which remains reference/provenance unless a separate standalone bridge is explicitly approved.
-- `MeleeComboVideoMaker` as a downstream consumer of exported reports, queues, timestamps, or sanitized JSON contracts.
+- `MeleeComboVideoMaker` as a downstream consumer of exported reports, queues, timestamps, or sanitized JSON contracts. Its current safe proof path is a non-live `HighlightWindow` JSON fixture consumed by `mcvm plan-fixture`; do not treat that as Dolphin, OBS, ffmpeg, or HERMES runtime approval.
 
 ## Disallowed Inputs
 
@@ -37,7 +37,7 @@ Do not copy or merge these into public history:
 The stable contract for sibling projects is file-based until a public API is deliberately versioned:
 
 - Analyzer output: JSON report, Markdown report, timestamp text, and public smoke fixtures.
-- Combo-video tooling: consume analyzer exports or replay paths in a dry-run plan first; do not import private decomp state.
+- Combo-video tooling: consume analyzer exports or replay paths in a dry-run plan first; do not import private decomp state. If this seed adds a first-class combo-video export, define it as a versioned public file contract such as `combo-highlight-window/v1` that can be transformed into MCVM's `HighlightWindow` fixture shape without private replay files, player identifiers, local paths, or capture artifacts.
 - HERMES integration: keep this repo out of persistent rotation. A future private adapter may watch a replay folder, run `mrc analyze`, and publish sanitized proof summaries, but that adapter belongs outside the public seed and remains owner-gated.
 - Calculator bridge: `browser` stays the default for enhanced analysis. `native`
   has no-browser broad known-value range coverage, but stays opt-in until exact
