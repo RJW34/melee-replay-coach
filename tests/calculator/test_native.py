@@ -26,6 +26,18 @@ from mra.calculator.simulator.move_data import (
 )
 
 
+# Mirrored from tests/calculator/test_known_values.py and the standalone
+# ikneedatacalculator reference. These are broad community ranges, not exact
+# browser/native parity claims.
+KNOWN_KILL_PERCENT_RANGES = [
+    (Character.FOX, Character.MARTH, "usmash", Stage.BATTLEFIELD, 65, 80),
+    (Character.FOX, Character.FOX, "usmash", Stage.BATTLEFIELD, 70, 85),
+    (Character.FOX, Character.JIGGLYPUFF, "usmash", Stage.BATTLEFIELD, 50, 65),
+    (Character.MARTH, Character.FOX, "fsmash", Stage.FINAL_DESTINATION, 70, 90),
+    (Character.CAPTAIN_FALCON, Character.FOX, "fair", Stage.FINAL_DESTINATION, 75, 95),
+]
+
+
 class TestKnockbackFormula:
     """Test the knockback calculation formula."""
 
@@ -220,6 +232,38 @@ class TestNativeCalculator:
         assert result is not None
         assert result.kill_percent_no_di < 100
         assert result.kill_percent_optimal_di >= result.kill_percent_no_di
+
+    @pytest.mark.parametrize(
+        "attacker,victim,move,stage,expected_min,expected_max",
+        KNOWN_KILL_PERCENT_RANGES,
+        ids=[
+            f"{attacker.value}_vs_{victim.value}_{move}_{stage.value}"
+            for attacker, victim, move, stage, _, _ in KNOWN_KILL_PERCENT_RANGES
+        ],
+    )
+    @pytest.mark.asyncio
+    async def test_native_known_kill_percent_ranges(
+        self,
+        calc,
+        attacker,
+        victim,
+        move,
+        stage,
+        expected_min,
+        expected_max,
+    ):
+        """Native backend stays within broad known-value ranges offline."""
+        result = await calc.find_kill_percent(attacker, victim, move, stage)
+
+        assert result is not None
+        tolerance = 10
+        assert (expected_min - tolerance) <= result.kill_percent_no_di <= (
+            expected_max + tolerance
+        ), (
+            f"Native kill percent {result.kill_percent_no_di}% outside "
+            f"[{expected_min}, {expected_max}] for {attacker} {move} vs "
+            f"{victim} on {stage}"
+        )
 
     @pytest.mark.asyncio
     async def test_rest_kills_early(self, calc):

@@ -20,12 +20,15 @@
   - `mra/calculator/simulator/move_data.py`
   - `tests/calculator/test_native.py`
 - Backend factory and CLI/config switch now exist for `stub|browser|native` selection.
-- Keep native calculator experimental and non-default until known values are validated against iKneeData.
+- Native calculator now has no-browser broad known-value range coverage mirrored
+  from the iKneeData reference tests. Keep it experimental and non-default until
+  exact browser/native parity is validated against trusted known values.
 - Do not copy generated `release/` artifacts back into this seed.
 
 ## P2: Calculator Bridge Hardening
 
-- Compare standalone `ikneedatacalculator/tests/test_known_values.py` against current `tests/calculator/`.
+- Build an exact browser/native parity matrix from trusted iKneeData reference
+  cases before changing the default backend.
 - Add selector-drift diagnostics for iKneeData page changes.
 - Add a cache inspection command for `.mra/calc_cache.db`.
 

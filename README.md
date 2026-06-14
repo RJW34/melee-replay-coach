@@ -216,7 +216,10 @@ Calculator results are cached in `.mra/calc_cache.db` in the project directory.
 
 ### Calculator Backend Selection
 
-`--calc-enhanced` uses the browser-backed iKneeData integration by default. The experimental native backend is available for offline development and no-browser smoke tests, but it remains opt-in until parity is validated against trusted known values.
+`--calc-enhanced` uses the browser-backed iKneeData integration by default. The
+experimental native backend is available for offline development and no-browser
+smoke tests. It has broad known-value range coverage, but it remains opt-in
+until exact browser/native parity is validated against trusted known values.
 
 ```yaml
 calculator:

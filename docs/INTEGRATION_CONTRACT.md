@@ -39,7 +39,9 @@ The stable contract for sibling projects is file-based until a public API is del
 - Analyzer output: JSON report, Markdown report, timestamp text, and public smoke fixtures.
 - Combo-video tooling: consume analyzer exports or replay paths in a dry-run plan first; do not import private decomp state.
 - HERMES integration: keep this repo out of persistent rotation. A future private adapter may watch a replay folder, run `mrc analyze`, and publish sanitized proof summaries, but that adapter belongs outside the public seed and remains owner-gated.
-- Calculator bridge: `browser` stays the default for enhanced analysis; `native` stays opt-in until browser/native parity is proven against trusted known values.
+- Calculator bridge: `browser` stays the default for enhanced analysis. `native`
+  has no-browser broad known-value range coverage, but stays opt-in until exact
+  browser/native parity is proven against trusted known values.
 
 ## Completion Criteria
 
@@ -47,7 +49,9 @@ Before this seed can be called public-ready:
 
 - Public smoke tests pass without private replay files or a browser.
 - Browser-backed calculator tests are isolated as integration tests.
-- Native calculator parity is either proven or explicitly documented as experimental/non-default.
+- Native calculator parity is either proven or explicitly documented as
+  experimental/non-default with no-browser range tests and remaining exact
+  parity gaps.
 - Public docs describe the product, setup, CLI, security assumptions, and remaining limitations.
 - Current-tree and history scans are clean for the seed history that will be pushed.
 - A fresh prepublish transcript is generated after the final owner-approved name and repo destination are chosen.
