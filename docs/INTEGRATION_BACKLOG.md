@@ -5,6 +5,7 @@
 - Keep CLI/user-facing copy on `Melee Replay Coach`; use `mrc` in public docs and preserve `mra` as a compatibility alias.
 - Keep `mra` as the Python package until imports are deliberately migrated.
 - Document the fastest smoke path that does not require private replay files.
+- Keep `docs/INTEGRATION_CONTRACT.md` current when the public coach, legacy analyzer, combo-video planner, or private decomp boundary changes.
 - Confirm calculator unit tests pass without launching a browser, and mark browser tests as integration-only.
 - Keep `.github/workflows/ci.yml` aligned with the no-browser smoke test set.
 

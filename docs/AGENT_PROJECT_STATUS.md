@@ -61,4 +61,5 @@ The README describes the project as a Super Smash Bros. Melee replay coaching to
 - Read `AGENTS.md` first for repo-local agent instructions.
 - Read `SECURITY.md` before touching configuration, credentials, or publication settings.
 - Read `docs/PUBLICATION_CHECKLIST.md` before any public-release work.
+- Read `docs/INTEGRATION_CONTRACT.md` before importing code, fixtures, docs, or runtime assumptions from sibling Melee repos.
 - Prefer existing tests and documented commands over inventing new workflows.
