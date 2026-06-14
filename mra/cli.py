@@ -22,6 +22,7 @@ from mra.analysis import (
 from mra.knowledge.loader import KnowledgeBase
 from mra.knowledge.players import PlayerProfileLoader, PlayerProfile
 from mra.reporting import generate_markdown_report, export_to_json, format_mistake
+from mra.reporting.combo_windows import write_combo_windows
 from mra.reporting.shareable import save_shareable_outputs
 
 console = Console()
@@ -518,6 +519,37 @@ def main(ctx: click.Context, config: Optional[Path], verbose: bool) -> None:
     is_flag=True,
     help="Use PAL weights with the experimental native calculator backend",
 )
+@click.option(
+    "--combo-windows-out",
+    type=click.Path(path_type=Path),
+    help="Write public-safe combo-highlight-window/v1 JSON for non-live video planning",
+)
+@click.option(
+    "--combo-window-limit",
+    type=click.IntRange(min=1),
+    default=25,
+    show_default=True,
+    help="Maximum combo windows to write with --combo-windows-out",
+)
+@click.option(
+    "--combo-window-min-damage",
+    type=float,
+    default=40.0,
+    show_default=True,
+    help="Minimum combo damage for --combo-windows-out",
+)
+@click.option(
+    "--combo-window-min-hits",
+    type=click.IntRange(min=1),
+    default=3,
+    show_default=True,
+    help="Minimum combo hits for --combo-windows-out",
+)
+@click.option(
+    "--include-defensive-combos",
+    is_flag=True,
+    help="Include defensive combo windows in --combo-windows-out",
+)
 @click.pass_context
 def analyze(
     ctx: click.Context,
@@ -536,6 +568,11 @@ def analyze(
     calc_enhanced: bool,
     calculator_backend: Optional[str],
     native_pal_version: bool,
+    combo_windows_out: Optional[Path],
+    combo_window_limit: int,
+    combo_window_min_damage: float,
+    combo_window_min_hits: int,
+    include_defensive_combos: bool,
 ) -> None:
     """Analyze a .slp replay file and generate coaching feedback."""
     verbose = ctx.obj["verbose"]
@@ -689,6 +726,22 @@ def analyze(
             # Prompt user
             if click.confirm("Would you like to open the output file?", default=True):
                 open_output_file(final_output)
+
+    if combo_windows_out:
+        payload = write_combo_windows(
+            result,
+            combo_windows_out,
+            max_windows=combo_window_limit,
+            min_damage=combo_window_min_damage,
+            min_hits=combo_window_min_hits,
+            include_defense=include_defensive_combos,
+        )
+        console.print()
+        console.print(
+            "[green]Combo windows saved:[/green] "
+            f"{combo_windows_out.absolute()} "
+            f"({payload['summary']['windowCount']} windows)"
+        )
 
 
 @main.command()

@@ -14,6 +14,12 @@ from mra.reporting.templates import (
 )
 from mra.reporting.markdown import generate_markdown_report
 from mra.reporting.json_export import export_to_json, result_to_dict
+from mra.reporting.combo_windows import (
+    SCHEMA_VERSION as COMBO_WINDOW_SCHEMA_VERSION,
+    combo_windows_to_dict,
+    export_combo_windows,
+    write_combo_windows,
+)
 from mra.reporting.shareable import (
     generate_summary_card,
     generate_text_summary,
@@ -28,6 +34,10 @@ __all__ = [
     "generate_markdown_report",
     "export_to_json",
     "result_to_dict",
+    "COMBO_WINDOW_SCHEMA_VERSION",
+    "combo_windows_to_dict",
+    "export_combo_windows",
+    "write_combo_windows",
     # Shareable outputs
     "generate_summary_card",
     "generate_text_summary",

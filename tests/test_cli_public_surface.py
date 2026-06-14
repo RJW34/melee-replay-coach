@@ -21,6 +21,8 @@ def test_analyze_help_exposes_explicit_calculator_backend() -> None:
     assert "--calculator-backend" in result.output
     assert "browser" in result.output
     assert "native" in result.output
+    assert "--combo-windows-out" in result.output
+    assert "combo-highlight-window/v1" in result.output
 
 
 def test_cli_version_uses_public_command_name() -> None:

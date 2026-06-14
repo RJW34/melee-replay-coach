@@ -209,6 +209,20 @@ Mistakes are scored 0.0-1.0:
 | Dropped Edgeguard | 0.0-1.0 | opponent_percent / 120 |
 | Dropped Combo | 0.3-1.0 | Based on opponent percent |
 
+## Combo-Video Window Export
+
+`mrc analyze` can write a public-safe `combo-highlight-window/v1` JSON sidecar
+for non-live downstream planning tools:
+
+```bash
+mrc analyze replay.slp --combo-windows-out combo-windows.json
+```
+
+The sidecar contains frames, characters, stage, damage, hit count, move names,
+scores, and tags. It intentionally omits replay paths, player tags, local paths,
+capture artifacts, and runtime commands. Live capture, Dolphin, OBS, ffmpeg, and
+HERMES adapter work remain outside this public repo.
+
 ## Configuration
 
 ### Cache Location

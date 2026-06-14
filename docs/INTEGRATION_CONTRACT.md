@@ -9,6 +9,7 @@ This document defines how `melee-replay-coach` should absorb useful Melee work w
 - `mrc analyze` for local replay analysis.
 - `mrc calc` for calculator backend status and diagnostics.
 - JSON, Markdown, and timestamp exports suitable for downstream tools.
+- `combo-highlight-window/v1` JSON sidecars from `mrc analyze --combo-windows-out` for non-live combo-video planning.
 - The `mra` Python package namespace and `mra` CLI alias as compatibility surfaces only.
 
 The project must not become a HERMES autostart lane, a Dolphin foreground controller, an OBS controller, or a private Melee decomp worker.
@@ -37,7 +38,7 @@ Do not copy or merge these into public history:
 The stable contract for sibling projects is file-based until a public API is deliberately versioned:
 
 - Analyzer output: JSON report, Markdown report, timestamp text, and public smoke fixtures.
-- Combo-video tooling: consume analyzer exports or replay paths in a dry-run plan first; do not import private decomp state. If this seed adds a first-class combo-video export, define it as a versioned public file contract such as `combo-highlight-window/v1` that can be transformed into MCVM's `HighlightWindow` fixture shape without private replay files, player identifiers, local paths, or capture artifacts.
+- Combo-video tooling: consume `combo-highlight-window/v1` sidecars or other analyzer exports in a dry-run plan first; do not import private decomp state. Private MCVM tooling may transform the sidecar into MCVM's `HighlightWindow` fixture shape only after adding private replay paths and runtime leases outside this public seed. The public sidecar must not include private replay files, player identifiers, local paths, or capture artifacts.
 - HERMES integration: keep this repo out of persistent rotation. A future private adapter may watch a replay folder, run `mrc analyze`, and publish sanitized proof summaries, but that adapter belongs outside the public seed and remains owner-gated.
 - Calculator bridge: `browser` stays the default for enhanced analysis. `native`
   has no-browser broad known-value range coverage, but stays opt-in until exact

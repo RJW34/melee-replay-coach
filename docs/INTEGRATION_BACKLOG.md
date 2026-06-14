@@ -23,8 +23,9 @@
 - Native calculator now has no-browser broad known-value range coverage mirrored
   from the iKneeData reference tests. Keep it experimental and non-default until
   exact browser/native parity is validated against trusted known values.
-- Before wiring `MeleeComboVideoMaker`, add a versioned public combo-window export
-  contract that maps public analyzer output into MCVM's non-live
+- Versioned public combo-window export now exists as `combo-highlight-window/v1`
+  through `mrc analyze --combo-windows-out`. It maps public analyzer output into
+  a file contract that private MCVM tooling can transform into a non-live
   `HighlightWindow` / `plan-fixture` shape without private replays or capture
   artifacts.
 - Do not copy generated `release/` artifacts back into this seed.
